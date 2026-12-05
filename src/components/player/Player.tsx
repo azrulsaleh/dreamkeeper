@@ -1,7 +1,7 @@
-import Player_Header from './player/Player_Header';
-import Player_Body from './player/Player_Body';
-import Loading from './player/Overlay/Loading';
-import { usePlayerEngine } from '../hooks/usePlayerEngine';
+import Player_Header from './Player_Header';
+import Player_Body from './Player_Body';
+import Loading from './Overlay/Loading';
+import { usePlayerEngine } from '../../hooks/usePlayerEngine';
 
 function formatTime(seconds: number) {
 	// Keep the display stable for zero, negative, or fractional transport times.
