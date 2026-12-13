@@ -7,15 +7,12 @@ const steps = [
 
 export const Instructions = () => {
 	return (
-		<section className="flex border border-primary-10 relative p-5">
-			<div className="flex flex-col gap-2">
-				<h2 className='text-lg'>Create the perfect music for your child</h2>
-				<div className="
-					step-grid w-200
-				">
-					{steps.map(([image,title,desc],i)=>
-						<article key={image} className='h-30'>
-							{/* <span className="step-number">{i+1}.</span>  */}
+		<section className="content-area relative">
+			<div className="panel">
+				<h2 style={{fontSize:"1.125rem", marginBottom:"1rem"}}>Create the perfect music for your child</h2>
+				<div className="instructions">
+					{steps.map(([image,title,desc])=>
+						<article key={image}>
 							<img
 								src={`pictures/05.MoreControl/${image}`}
 								alt=""
@@ -30,9 +27,9 @@ export const Instructions = () => {
 				</div>
 			</div>
 			<img
-				className="absolute h-40 top-0 right-0 translate-x-5"
 				src={`pictures/05.MoreControl/AnimalsWithBook.webp`}
 				alt="Illustrated bedtime storybook"
+				className="instructions-art"
 			/>
 		</section>
 	);

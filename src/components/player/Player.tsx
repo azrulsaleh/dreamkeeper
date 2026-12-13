@@ -32,26 +32,24 @@ function Player() {
 
 	// The header is remounted per track so its waveform instance uses that track's peaks.
 	return (
-		<div className='_parent _bg-player'>
-			<div className="_child z-0">
-				<Player_Header
-					key={currentSongIndex}
-					wavesurferRef={wavesurferRef}
-					transportState={transportState}
-					handlePlay={handlePlay}
-					handlePause={handlePause}
-					handleStop={handleStop}
-					handleSeek={handleSeek}
-					title={currentSong.title}
-					currentTime={currentTime}
-					formatTime={formatTime}
-					duration={currentSong.duration}
-					waveformPeaks={currentSong.waveformPeaks}
-				/>
-				<Player_Body />
-			</div>
+		<div className='player relative'>
+			<Player_Header
+				key={currentSongIndex}
+				wavesurferRef={wavesurferRef}
+				transportState={transportState}
+				handlePlay={handlePlay}
+				handlePause={handlePause}
+				handleStop={handleStop}
+				handleSeek={handleSeek}
+				title={currentSong.title}
+				currentTime={currentTime}
+				formatTime={formatTime}
+				duration={currentSong.duration}
+				waveformPeaks={currentSong.waveformPeaks}
+			/>
+			<Player_Body />
 			{!currentSongLoaded && (
-				<div className="_child _loading z-10">
+				<div className="_loading absolute z-10 top-0 left-0 w-full h-full rounded-xl">
 					<Loading error={loadingError} onRetry={retryLoading} />
 				</div>
 			)}

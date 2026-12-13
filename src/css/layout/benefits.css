@@ -1,0 +1,61 @@
+.benefits {
+	display: flex;
+	flex-direction: row;
+	line-height: 1.4;
+}
+.panel.benefits {
+	padding: 1rem 1.5rem;
+}
+
+.benefits div {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.benefits svg {
+	background-color: color-mix(in srgb, var(--color-main) 20%, transparent);
+	border-radius: 100%;
+	width: 4rem;
+	height: auto;
+	margin-right: 1rem;
+}
+
+.benefits>div+div {
+	border-left: 1px solid var(--color-main-light);
+	border-top: none;
+	padding-left: 1rem;
+	margin-left: 1rem;
+	margin-top: 0;
+	padding-top: 0;
+}
+
+.benefits span {
+	display: flex;
+	flex-direction: column;
+	font-size: 1rem;
+	color: var(--color-text);
+	gap: 0.25rem;
+}
+
+.benefits small {
+	font-size: 0.75rem;
+}
+
+@media(max-width:800px) {
+	.benefits {
+		flex-direction: column;
+		/* width: 100%; */
+		width: fit-content;
+		margin: auto;
+	}
+
+	.benefits>div+div {
+		border-left: none;
+		border-top: 1px solid var(--color-main);
+		margin-left: 0;
+		padding-left: 0;
+		margin-top: 1rem;
+		padding-top: 1rem;
+	}
+}

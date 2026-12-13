@@ -1,0 +1,19 @@
+.content-area {
+	width: 100%;
+	max-width: var(--space-content);
+	padding: var(--space-padding);
+}
+
+@media (max-width: 869px) {
+	.content-area {
+		padding: 0.75rem var(--space-padding);
+	}
+}
+
+.text-center {
+	text-align: center;
+}
+
+.relative {
+	position: relative;
+}

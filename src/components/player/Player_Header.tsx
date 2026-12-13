@@ -62,19 +62,16 @@ const Player_Header = ({
 			p-5
 			relative
 		'>
-			<div className='flex gap-5'>
+			<div className='top'>
 				<div className='
-					flex flex-col place-content-center place-items-center gap-1
+					place-content-center place-items-center gap-1
 					px-3 leading-tight
 					text-neutral-7
 				'>
 					<h2>Dreamkeeper</h2>
 					<h4>Player</h4>
 				</div>
-				<div className="
-					w-px h-auto
-					bg-[linear-gradient(to_bottom,var(--color-primary-3)_0%,var(--color-primary-5)_20%,var(--color-primary-5)_80%,var(--color-primary-3)_100%)]
-				"/>
+				<div className="divide-v"/>
 				<div className='
 					flex flex-col gap-1 pl-3
 					w-full place-content-center place-items-start
@@ -124,11 +121,7 @@ const Player_Header = ({
 					/>
 				</div>
 			</div>
-			<div className="
-				w-full h-px
-				bg-[linear-gradient(to_right,var(--color-primary-3)_0%,var(--color-primary-5)_20%,var(--color-primary-5)_80%,var(--color-primary-3)_100%)]
-				absolute bottom-0 left-0
-			"/>
+			<div className="divide-h"/>
 		</div>
 	)
 };

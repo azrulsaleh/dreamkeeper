@@ -24,9 +24,11 @@ function Filter() {
 
 	// Clicking an active filter turns it off; otherwise it selects that filter.
 	return (
-		<div className='flex flex-col'>
-			<h3 id="filter-options-label" className='pl-2.5 h-6.25 text-neutral-7'>Filters</h3>
-			<div className='grid-container flex-1 max-w-75 h-6.25'>
+		<div className='flex flex-col gap-2'>
+			{/* <h3 id="filter-options-label" className='pl-2.5 h-6.25 text-neutral-7'>Filters</h3> */}
+			<h3 id="filter-options-label" className='pl-2.5 text-neutral-7'>Filters</h3>
+			{/* <div className='grid-container flex-1 max-w-75 h-6.25'> */}
+			<div className='grid-container max-w-75'>
 				<div className='child z-10 _radio-buttons' role="group" aria-labelledby="filter-options-label">
 					{filters.map((f, index) => (
 						<button

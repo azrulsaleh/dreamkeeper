@@ -1,0 +1,71 @@
+.stream {
+	display: grid;
+	grid-template-columns: 1fr 5fr;
+	grid-template-areas: 
+		"stream-art stream-header"
+		"stream-art stream-links";
+	gap: 1rem;
+	position: relative;
+	background-image: url('/pictures/06.AlbumBanner/StarsWithFaces.webp');
+	background-size: 50% auto;
+	background-repeat: no-repeat;
+	background-position: 100% 0%;
+	object-fit: cover;
+}
+.stream img {
+	grid-area: stream-art;
+	object-fit: contain;
+	border-radius: .5rem;
+}
+.stream h2 {
+	grid-area: stream-header;
+	font-size: clamp(1.125rem,3vw,1.875rem);
+	margin-left: 2rem;
+}
+.stream-grid {
+	grid-area: stream-links;
+	display: grid;
+	grid-template-columns: repeat(5,1fr);
+	grid-template-areas: "stream-a stream-b stream-c stream-d stream-e";
+}
+
+@media(max-width:700px) {
+	.stream {
+		background-size: 100% auto;
+		background-position: 100% 0%;
+	}
+	.stream-grid {
+		grid-template-columns: repeat(3,1fr);
+		grid-template-areas: 
+			"stream-a stream-b stream-c"
+			"stream-d stream-e .";
+		gap: 1rem;
+	}
+}
+@media(min-width:699px) {
+	.stream-grid a:nth-child(4) {
+		border-left: 1px solid var(--color-main-light);
+	}
+}
+.stream-grid a:nth-child(2) {
+	border-left: 1px solid var(--color-main-light);
+}
+.stream-grid a:nth-child(3) {
+	border-left: 1px solid var(--color-main-light);
+}
+.stream-grid a:nth-child(5) {
+	border-left: 1px solid var(--color-main-light);
+}
+
+.stream-grid a {
+	font-size: 0.875rem;
+	font-weight: 600;
+	text-align: center;
+}
+
+.stream-grid img {
+	height: 42px;
+	width: 42px;
+	object-fit: contain;
+	margin: auto;
+}

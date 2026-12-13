@@ -1,0 +1,36 @@
+.instructions {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	grid-template-areas: "step-one step-two step-three step-four .";
+	gap: 1rem;
+}
+.instructions>article:nth-child(1) {
+	grid-area: step-one;
+}
+.instructions>article:nth-child(2) {
+	grid-area: step-two;
+}
+.instructions>article:nth-child(3) {
+	grid-area: step-three;
+}
+.instructions>article:nth-child(4) {
+	grid-area: step-four;
+}
+@media(max-width: 850px) {
+	.instructions {
+		grid-template-columns: repeat(3, 1fr);
+		grid-template-areas: 
+			"step-one step-two ."
+			"step-three step-four .";
+	}
+}
+.instructions article img {
+	object-fit: contain;
+}
+.instructions-art {
+	position: absolute;
+	bottom: 0;
+	right: 0;
+	height: clamp(160px,20vw,200px);
+	object-fit: contain;
+}

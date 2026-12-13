@@ -1,30 +1,30 @@
 const blends = [
-  ['BlueBearReading.webp', 'Soft and minimal', 'A gentle blend with space to breathe'],
-  ['FairyCastle.webp', 'Soft and minimal', 'A gentle blend with space to breathe'],
-  ['ForestShootingStar.webp', 'Soft and minimal', 'A gentle blend with space to breathe'],
-  ['StarsWithFaces.webp', 'Soft and minimal', 'A gentle blend with space to breathe'],
-  ['BearReadingToAnimals.webp', 'Soft and minimal', 'A gentle blend with space to breathe'],
+	['BlueBearReading.webp', 'Soft and minimal', 'A gentle blend with space to breathe'],
+	['FairyCastle.webp', 'Soft and minimal', 'A gentle blend with space to breathe'],
+	['ForestShootingStar.webp', 'Soft and minimal', 'A gentle blend with space to breathe'],
+	['StarsWithFaces.webp', 'Soft and minimal', 'A gentle blend with space to breathe'],
+	['BearReadingToAnimals.webp', 'Soft and minimal', 'A gentle blend with space to breathe'],
 ]
 
 export const Blend = () => {
 	return (
 		<>
-			<h2 className='text-xl'>Choose a blend</h2>
+			<h2 style={{textAlign:"center", fontSize:"1.5rem"}}>Choose a blend</h2>
 			<div className="blend-grid">
 				{blends.map(([image,title,desc])=>
-					<article className="blend-card p-0" key={image}>
+					<article className="blend-card" key={image}>
 						<img src={`pictures/03.BlendPresets/${image}`} alt=""/>
-						<h3>{title}</h3>
-						<p className='text-xs'>{desc}</p>
-						<button
-							type="button"
-							className="
-								button small
-								text-xs
-								py-0.5 m-2
-						">
-							{`Try this blend >`}
-						</button>
+						<div className="info">
+							<h3>{title}</h3>
+							<p>{desc}</p>
+							<button
+								type="button"
+								className="
+									button small
+							">
+								{`Try this blend ▶`}
+							</button>
+						</div>
 					</article>
 				)}
 			</div>

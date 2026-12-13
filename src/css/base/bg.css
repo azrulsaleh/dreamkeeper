@@ -1,10 +1,4 @@
 @layer components {
-	._bg-player {
-		@apply
-			bg-secondary-2
-			border border-primary-6 rounded-xl
-			;
-	}
 	._bg-volume {
 		@apply
 			w-32.5 h-55

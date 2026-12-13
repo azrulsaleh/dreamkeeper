@@ -22,15 +22,19 @@ function Player_Body() {
 			</div>
 			<div className='
 				[grid-area:box-filters]
-				flex flex-col gap-5 place-content-center px-8
-				max-[909px]:mx-auto
+				px-8 max-[910px]:mx-auto
 			'>
 					<Filter />
 			</div>
 			<div className="
-				[grid-area:box-split]
+				[grid-area:box-split-v]
 				w-px h-full
-				bg-[linear-gradient(to_bottom,var(--color-primary-3)_0%,var(--color-primary-5)_20%,var(--color-primary-5)_80%,var(--color-primary-3)_100%)]
+				bg-[linear-gradient(to_bottom,transparent,var(--color-main-light)_40%,var(--color-main-light)_60%,transparent)]
+			"/>
+			<div className="
+				[grid-area:box-split-h]
+				w-full h-px
+				bg-[linear-gradient(to_right,transparent,var(--color-main-light)_40%,var(--color-main-light)_60%,transparent)]
 			"/>
 			<div className='[grid-area:box-noiseSpace]'/>
 			<div className='
@@ -41,7 +45,7 @@ function Player_Body() {
 			</div>
 			<div className='
 				[grid-area:box-noiseType]
-				flex flex-col gap-5 place-content-center place-items-center
+				mx-auto
 			'>
 					<NoiseType />
 			</div>

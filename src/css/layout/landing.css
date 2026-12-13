@@ -1,0 +1,136 @@
+.landing {
+	display: grid;
+	grid-template-columns: 1fr 40%;
+	grid-template-rows: auto;
+	grid-template-areas:
+		"landing-lead landing-art"
+		"landing-sublead landing-art"
+		"landing-actions landing-art"
+		"landing-research landing-art";
+	gap: 1rem;
+}
+
+.landing .lead {
+	grid-area: landing-lead;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 1rem;
+}
+
+.landing .moon {
+	width: 100%;
+	max-width: 100px;
+	aspect-ratio: 1 / 1;
+	object-fit: contain;
+	animation: gentle-glow 8s ease-in-out infinite alternate;
+}
+
+@keyframes gentle-glow {
+	from {
+		filter: drop-shadow(0 0 10px rgba(255, 255, 100, 0.6));
+		opacity: 0.2;
+	}
+	to {
+		filter: drop-shadow(0 0 20px rgba(255, 255, 100, 1));
+		opacity: 0.4;
+	}
+}
+
+.landing h1 {
+	font-size: clamp(2rem,4vw,2.5rem);
+	width: 100%;
+}
+
+.landing .nowrap {
+	white-space: nowrap;
+}
+
+.landing .sublead {
+	font-size: clamp(1rem,3vw,1.25rem);
+	grid-area: landing-sublead;
+}
+
+.landing .actions {
+	grid-area: landing-actions;
+	display: flex;
+	justify-content: start;
+	flex-wrap: wrap;
+	gap: 1rem;
+}
+
+.landing .actions a {
+	min-width: 200px;
+	max-height: 40px;
+}
+
+.landing .actions .symbol {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.5rem;
+	height: 1.5rem;
+	border: 1px solid var(--color-main);
+	border-radius: 100%;
+	font-size: 0.75rem;
+	box-sizing: border-box;
+	color: var(--color-main)
+}
+
+.landing .research {
+	grid-area: landing-research;
+	display: flex;
+	align-items: center;
+	justify-content: start;
+	gap: 1rem;
+	font-size: 0.75rem;
+}
+
+.landing .research svg {
+	width: fit-content;
+}
+
+.landing .art {
+	height: auto;
+	width: 100%;
+	object-fit: cover;
+	grid-area: landing-art;
+	align-self: self-start;
+}
+
+@media(max-width:800px) {
+	.landing {
+		grid-template-columns: auto;
+		grid-template-areas:
+			"landing-art"
+			"landing-lead"
+			"landing-sublead"
+			"landing-actions"
+			"landing-research";
+	}
+
+	.landing .lead {
+		margin: auto;
+	}
+
+	.landing h1 {
+		max-width: min-content;
+	}
+
+	.landing .sublead {
+		text-align: center;
+	}
+
+	.landing .actions {
+		margin: auto;
+	}
+
+	.landing .research {
+		margin: auto;
+	}
+
+	.landing .art {
+		max-width: 320px;
+		margin: auto;
+	}
+}

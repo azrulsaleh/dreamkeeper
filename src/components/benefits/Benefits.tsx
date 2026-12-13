@@ -4,42 +4,29 @@ import { Wave } from "../../svg/benefits/Wave";
 
 export const Benefits = () => {
 	return (
-		<section className="benefits">
-			<div>
-				<div className="
-					bg-primary-10/40 rounded-full h-12 aspect-square
-					text-center content-center
-				">
+		<section className="content-area">
+			<div className="panel benefits">
+				<div>
 					<MusicNote />
+					<span>
+						<b>Beautiful music</b>
+						<small>Gentle, evolving compositions that support rest</small>
+					</span>
 				</div>
-				<span>
-					<b>Beautiful music</b>
-					<small>Gentle, evolving compositions that support rest</small>
-				</span>
-			</div>
-			<div>
-				<div className="
-					bg-primary-10/40 rounded-full h-12 aspect-square
-					text-center content-center
-				">
+				<div>
 					<Wave />
+					<span>
+						<b>Calming sounds</b>
+						<small>Nature and noise profiles to soothe and settle</small>
+					</span>
 				</div>
-				<span>
-					<b>Calming sounds</b>
-					<small>Nature and noise profiles to soothe and settle</small>
-				</span>
-			</div>
-			<div>
-				<div className="
-					bg-primary-10/40 rounded-full h-12 aspect-square
-					text-center content-center
-				">
+				<div>
 					<Faders />
+					<span>
+						<b>Shape the sound</b>
+						<small>Adjust layers and filters to find what works</small>
+					</span>
 				</div>
-				<span>
-					<b>Shape the sound</b>
-					<small>Adjust layers and filters to find what works</small>
-				</span>
 			</div>
 		</section>
 	);

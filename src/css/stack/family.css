@@ -30,12 +30,12 @@
 	}
 	.bento_body {
 		display: grid;
-		grid-template-columns: 600px 1px 250px;
-		grid-template-rows: 30px 260px 80px;
+		grid-template-columns: 5fr 1px 2fr;
+		grid-template-rows: 30px 260px 60px;
 		grid-template-areas:
-			"box-loop box-split box-noiseSpace"
-			"box-stemsVolume box-split box-noiseVolume"
-			"box-filters box-split box-noiseType";
+			"box-loop box-split-v box-noiseSpace"
+			"box-stemsVolume box-split-v box-noiseVolume"
+			"box-filters box-split-v box-noiseType";
 	}
 	.bento_stems {
 		display: grid;
@@ -57,12 +57,13 @@
 				"box-img box-gap box-lapsed box-progress box-progress box-space";
 		}
 		.bento_body {
-			grid-template-columns: 600px;
-			grid-template-rows: 30px 260px 80px 260px 80px;
+			grid-template-columns: 1fr;
+			grid-template-rows: 30px 260px 80px 1px 260px 80px;
 			grid-template-areas:
 				"box-loop"
 				"box-stemsVolume"
 				"box-filters"
+				"box-split-h"
 				"box-noiseVolume"
 				"box-noiseType";
 		}
@@ -81,11 +82,12 @@
 		}
 		.bento_body {
 			grid-template-columns: minmax(260px, 1fr);
-			grid-template-rows: 30px 490px 80px 260px 80px;
+			grid-template-rows: 30px 490px 80px 1px 260px 80px;
 			grid-template-areas:
 				"box-loop"
 				"box-stemsVolume"
 				"box-filters"
+				"box-split-h"
 				"box-noiseVolume"
 				"box-noiseType";
 		}
