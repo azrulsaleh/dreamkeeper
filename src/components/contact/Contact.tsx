@@ -1,4 +1,26 @@
+import { useState, type FormEvent } from 'react';
+
 export const Contact = () => {
+	const [status, setStatus] = useState('');
+	const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+		event.preventDefault();
+		const form = event.currentTarget;
+		const data = new FormData(form);
+		setStatus('Sending…');
+		try {
+			const response = await fetch('https://formsubmit.co/ajax/azrulsaleh@me.com', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+				body: JSON.stringify(Object.fromEntries(data)),
+			});
+			if (!response.ok) throw new Error('Submission failed');
+			setStatus('Thanks! Your message has been sent.');
+			form.reset();
+		} catch {
+			setStatus('Sorry, your message could not be sent. Please try again later.');
+		}
+	};
+
 	return (
 		<section className="content-area" id="contact">
 			<div className="contact panel">
@@ -16,25 +38,25 @@ export const Contact = () => {
 						<span style={{color:"var(--color-main)"}}>We aim to reply within 2-3 business days</span>
 					</div>
 				</div>
-				<form onSubmit={e=>e.preventDefault()}>
+				<form onSubmit={handleSubmit}>
 					<label>
 						Name
-						<input placeholder="Your name"/>
+						<input name="name" autoComplete="name" required placeholder="Your name"/>
 					</label>
 					<label>
 						Email
-						<input type="email" placeholder="Your email"/>
+						<input name="email" type="email" autoComplete="email" required placeholder="Your email"/>
 					</label>
 					<label className="wide">
 						Subject
-						<input placeholder="How can we help?"/>
+						<input name="subject" required placeholder="How can we help?"/>
 					</label>
 					<label className="wide">
 						Message
-						<textarea placeholder="Type your message here…"/>
+						<textarea name="message" required placeholder="Type your message here…"/>
 					</label>
 					<button className="button wide" type="submit">Send message ➤</button>
-					<small className="wide">🔒 We respect your privacy and never share your information.</small>
+					<small className="wide" role="status" aria-live="polite">{status || '🔒 We respect your privacy and never share your information.'}</small>
 				</form>
 			</div>
 		</section>

@@ -1,5 +1,3 @@
-import { Placeholder } from "../../svg/site/Placeholder";
-
 const streaming = [
   ['SpotifyLogo.webp', 'Spotify'], ['AppleMusicLogo.webp', 'Apple Music'],
   ['DeezerLogo.webp', 'Deezer'], ['AmazonMusicLogo.webp', 'Amazon Music'],
