@@ -80,10 +80,21 @@
 		padding: 1rem;
 	}
 	.contact form input:not(.wide):not(.wide input) {
-		width:clamp(180px,37vw,320px);
+		width: clamp(180px,37vw,320px);
 	}
 }
 
 .wide {
 	grid-column: 1/-1;
+}
+
+@media (max-width: 500px) {
+	.contact form label {
+		grid-column: 1/-1;
+	}
+	.contact form input:not(.wide):not(.wide input),
+	.contact form input, 
+	.contact form textarea {
+		width: 100%;
+	}
 }

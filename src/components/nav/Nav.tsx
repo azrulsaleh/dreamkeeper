@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Placeholder } from '../../svg/site/Placeholder'
 
-export const Header = () => {
+export const Nav = () => {
 	const [menuOpen, setMenuOpen] = useState(false);
 
 	return (
@@ -33,7 +33,6 @@ export const Header = () => {
 					<a href="#about" onClick={() => setMenuOpen(false)}>About</a>
 					<a href="#player" onClick={() => setMenuOpen(false)}>The Player</a>
 					<a href="#credits" onClick={() => setMenuOpen(false)}>Credits</a>
-					<a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
 					<a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
 				</nav>
 				<a href="#player" className="cta text-center">Jump to Player</a>

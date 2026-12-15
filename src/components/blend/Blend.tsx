@@ -22,7 +22,7 @@ export const Blend = () => {
 								className="
 									button small
 							">
-								{`Try this blend ▶`}
+								{`Try this blend ➤`}
 							</button>
 						</div>
 					</article>
