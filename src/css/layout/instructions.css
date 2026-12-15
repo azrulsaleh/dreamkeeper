@@ -31,6 +31,6 @@
 	position: absolute;
 	bottom: 0;
 	right: 0;
-	height: clamp(160px,20vw,200px);
+	height: clamp(0px,24vw,200px);
 	object-fit: contain;
 }

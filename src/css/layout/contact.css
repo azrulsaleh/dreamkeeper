@@ -33,6 +33,11 @@
 	height: 50px;
 	border-radius: 100%;
 }
+.contact .item a {
+	color: var(--color-main);
+	width: fit-content;
+	border-radius: 1px;
+}
 .contact .item>span:nth-child(3) {
 	font-size: 0.875rem;
 }
@@ -52,12 +57,17 @@
 	font-size: .85rem;
 }
 .contact input,
-.contact textarea{
+.contact textarea {
 	background: #1c2142;
 	color: var(--color-text);
 	border: 1px solid var(--color-main-light);
 	padding: .8rem;
 	border-radius: .5rem;
+	outline-offset: 6px;
+}
+.contact input:focus,
+.contact textarea:focus {
+	outline: 2px solid var(--color-alt);
 }
 .contact textarea {
 	min-height: 100px;

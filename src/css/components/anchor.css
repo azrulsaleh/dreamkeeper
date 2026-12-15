@@ -1,0 +1,4 @@
+a:focus {
+	outline: 2px solid var(--color-alt);
+	outline-offset: 6px;
+}

@@ -12,9 +12,18 @@
 	gap: 0.4rem;
 	white-space: nowrap;
 }
+.button:focus {
+	outline-offset: 6px;
+	outline: 2px solid var(--color-alt);
+}
 
 .button.outline {
 	background-color: transparent;
-	outline-color: var(--color-main);
-	border: none;
+	outline-color: transparent;
+	border: 1px solid var(--color-main);
+	/* border: none; */
+}
+.button.outline:focus {
+	outline-offset: 4px;
+	outline-color: var(--color-alt);
 }

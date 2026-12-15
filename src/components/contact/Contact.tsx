@@ -30,7 +30,7 @@ export const Contact = () => {
 					<div className="item">
 						<span>♫</span>
 						<span>Email</span>
-						<span style={{color:"var(--color-main)"}}>hello@dreamkeeper.com</span>
+						<a href="mailto:hello@dreamkeeper.com">hello@dreamkeeper.com</a>
 					</div>
 					<div className="item">
 						<span>♫</span>

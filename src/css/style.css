@@ -9,6 +9,7 @@
 @import "./base/elements.css" layer(base);
 
 /* components */
+@import "./components/anchor.css" layer(components);
 @import "./components/button.css" layer(components);
 @import "./components/panel.css" layer(components);
 
