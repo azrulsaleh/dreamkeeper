@@ -7,6 +7,7 @@ export const Nav = () => {
 	const closeMenu = () => {
 		setMenuOpen(false);
 	};
+	// Escape closes the mobile menu and returns focus to its toggle.
 	const onMenuKeyDown = (event: KeyboardEvent<HTMLElement>) => {
 		if (event.key === 'Escape' && menuOpen) {
 			event.preventDefault();
@@ -24,6 +25,7 @@ export const Nav = () => {
 						<span className='text-lg'>Dreamkeeper</span>
 					</a>
 					<button
+						type="button"
 						ref={toggleRef}
 						onClick={() => setMenuOpen(!menuOpen)}
 						onKeyDown={onMenuKeyDown}

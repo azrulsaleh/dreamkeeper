@@ -6,6 +6,7 @@ export const Contact = () => {
 		event.preventDefault();
 		const form = event.currentTarget;
 		const data = new FormData(form);
+		// Keep feedback in a live region so submission progress is announced.
 		setStatus('Sending…');
 		try {
 			const response = await fetch('https://formsubmit.co/ajax/azrulsaleh@me.com', {

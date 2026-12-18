@@ -21,9 +21,9 @@
 	background-color: transparent;
 	outline-color: transparent;
 	border: 1px solid var(--color-main);
-	/* border: none; */
 }
 .button.outline:focus {
-	outline-offset: 4px;
+	outline-offset: 6px;
 	outline-color: var(--color-alt);
+	outline-width: 2px !important;
 }

@@ -31,10 +31,10 @@ function Transport({
 		buttonRefs.current[nextIndex]?.focus();
 	}
 
-	// Each button dims when its corresponding transport state is active.
+	// Native buttons keep each transport action independently keyboard reachable.
 	return (
 		<div
-			role="toolbar"
+			role="group"
 			aria-label="Playback controls"
 			aria-orientation="horizontal"
 			className='

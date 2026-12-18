@@ -132,3 +132,10 @@
 		display: none;;
 	}
 }
+
+@media (prefers-reduced-motion: reduce) {
+	.sticky-nav nav,
+	.sticky-nav .menu-toggle span {
+		transition: none;
+	}
+}

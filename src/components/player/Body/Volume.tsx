@@ -33,6 +33,7 @@ export function Volume_Stems() {
 			{OPTIONS.map((stem, index) => {
 				const min = -60;
 				const max = 6;
+				// Match the track fill to the current dB value.
 				const percentage = ((volumes[index] - min) / (max - min)) * 100;
 
 				return (

@@ -61,7 +61,7 @@
 	font-size: 0.875rem;
 	font-weight: 600;
 	text-align: center;
-	outline-offset: 0px;
+	outline-offset: 0;
 	align-content: center;
 }
 .stream-grid a:focus {

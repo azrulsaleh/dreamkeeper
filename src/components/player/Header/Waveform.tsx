@@ -85,6 +85,7 @@ const Waveform = ({wavesurferRef, handleSeek, duration, waveformPeaks}: Waveform
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
+	// The native seek range below provides keyboard and screen-reader access.
 	return (
 		<div
 			ref={containerRef} 

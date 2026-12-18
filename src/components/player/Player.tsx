@@ -48,6 +48,7 @@ function Player() {
 				waveformPeaks={currentSong.waveformPeaks}
 			/>
 			<Player_Body />
+			{/* Keep the player covered until its audio is ready or retry is available. */}
 			{!currentSongLoaded && (
 				<div className="_loading absolute z-10 top-0 left-0 w-full h-full rounded-xl">
 					<Loading error={loadingError} onRetry={retryLoading} />
