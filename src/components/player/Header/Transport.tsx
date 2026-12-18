@@ -33,9 +33,13 @@ function Transport({
 
 	// Each button dims when its corresponding transport state is active.
 	return (
-		<div className='
-			flex place-content-center place-items-center gap-2
-			h-auto w-72
+		<div
+			role="toolbar"
+			aria-label="Playback controls"
+			aria-orientation="horizontal"
+			className='
+				flex place-content-center place-items-center gap-2
+				h-auto w-72
 		'>
 			<button
 				type="button"

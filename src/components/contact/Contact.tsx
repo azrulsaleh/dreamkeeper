@@ -22,10 +22,10 @@ export const Contact = () => {
 	};
 
 	return (
-		<section className="content-area" id="contact">
+		<section id="contact" aria-labelledby="contact-heading" className="content-area">
 			<div className="contact panel">
 				<div className="info">
-					<h2>We'd love to hear from you</h2>
+					<h2 id="contact-heading">We'd love to hear from you</h2>
 					<p>Have a question, feedback, or just want to say hello? We're here to help.</p>
 					<div className="item">
 						<span>♫</span>
@@ -56,7 +56,8 @@ export const Contact = () => {
 						<textarea name="message" required placeholder="Type your message here…"/>
 					</label>
 					<button className="button wide" type="submit">Send message ➤</button>
-					<small className="wide" role="status" aria-live="polite">{status || '🔒 We respect your privacy and never share your information.'}</small>
+					<small className="wide">🔒 We respect your privacy and never share your information.</small>
+					{status && <small className="wide" role="status" aria-live="polite">{status}</small>}
 				</form>
 			</div>
 		</section>

@@ -28,9 +28,9 @@ function NoiseType() {
 	// Noise types are mutually exclusive, and clicking the active one disables noise.
 	return (
 		<div className='flex flex-col'>
-			<h3 className='pl-2.5 h-6.25 text-neutral-7'>Noise Type</h3>
+			<h3 id="noise-type-label" className='pl-2.5 h-6.25 text-neutral-7'>Noise Type</h3>
 			<div className='grid-container flex-1 max-w-75 h-6.25'>
-				<div className='child z-10 _radio-buttons w-54'>
+				<div className='child z-10 _radio-buttons w-54' role="group" aria-labelledby="noise-type-label">
 					{types.map((n, index) => (
 						<button
 							type="button"

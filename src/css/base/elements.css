@@ -33,6 +33,21 @@ body::before {
 	pointer-events: none;
 }
 
+:focus-visible {
+	outline: 3px solid var(--color-alt);
+	outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	body::before {
+		animation: none;
+	}
+}
+
 @keyframes floating-background {
 	from {
 		transform: scale(1.05) translateY(-1%) translateX(-1%);

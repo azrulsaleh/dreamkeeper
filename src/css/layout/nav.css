@@ -47,6 +47,10 @@
 .sticky-nav .menu-toggle {
 	display: none;
 }
+.sticky-nav .menu-toggle:focus {
+	outline: 2px solid var(--color-alt);
+	border-radius: 0.25rem;
+}
 
 @media (max-width: 869px) {
 	.sticky-nav {

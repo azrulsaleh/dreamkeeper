@@ -18,7 +18,7 @@ function Loop() {
 
 		event.preventDefault();
 		const nextIndex = index + (event.key === 'ArrowRight' ? 1 : -1);
-		if (nextIndex < 0 || nextIndex > OPTIONS.length)
+		if (nextIndex < 0 || nextIndex >= OPTIONS.length)
 			return;
 
 		buttonRefs.current[nextIndex]?.focus();
@@ -26,7 +26,7 @@ function Loop() {
 
 	// The selected option sets whether playback wraps after the final track.
 	return (
-		<div className='_radio-buttons w-full max-w-87.5 h-6.25' style={{backgroundColor:"rgb(21,23,54)"}}>
+		<div role="group" aria-label="Playback repeat mode" className='loop _radio-buttons w-full max-w-87.5 h-6.25'>
 			{OPTIONS.map((mode, index) => (
 				<button
 					type="button"

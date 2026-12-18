@@ -13,12 +13,13 @@ export const Blend = () => {
 			<div className="blend-grid">
 				{blends.map(([image,title,desc])=>
 					<article className="blend-card" key={image}>
-						<img src={`pictures/03.BlendPresets/${image}`} alt=""/>
+						<img src={`pictures/03.BlendPresets/${image}`} alt={`${title} blend artwork`}/>
 						<div className="info">
 							<h3>{title}</h3>
 							<p>{desc}</p>
 							<button
 								type="button"
+								disabled
 								className="
 									button small
 							">
