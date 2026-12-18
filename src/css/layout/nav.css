@@ -1,10 +1,11 @@
 .sticky-nav {
-	position: sticky;
+	position: fixed;
 	top: 0;
+	left: 0;
+	width: 100vw;
 	z-index: 20;
 	backdrop-filter: blur(8px);
 	background-color: color-mix(in srgb, var(--color-bg) 60%, transparent);
-	/* border-bottom: 1px solid color-mix(in srgb, var(--color-main) 20%, transparent); */
 	border-bottom: 1px solid var(--color-main-light);
 	display: flex;
 	justify-content: center;

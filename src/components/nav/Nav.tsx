@@ -13,12 +13,12 @@ export const Nav = () => {
 						<span className='text-lg'>Dreamkeeper</span>
 					</a>
 					<button
-						className={`menu-toggle ${menuOpen ? 'active' : ''}`}
 						onClick={() => setMenuOpen(!menuOpen)}
 						aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
 						aria-expanded={menuOpen}
 						aria-controls='navigation-menu'
-						>
+						className={`menu-toggle ${menuOpen ? 'active' : ''}`}
+					>
 						<span></span>
 						<span></span>
 						<span></span>

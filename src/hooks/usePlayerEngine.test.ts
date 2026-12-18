@@ -2,7 +2,7 @@
 import { act, cleanup, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
 import { createElement } from 'react';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import Loading from '../components/player/Overlay/Loading';
+import Loading from '../components/player/overlay/Loading';
 import { songs } from '../data/songs';
 
 const toneMocks = vi.hoisted(() => {

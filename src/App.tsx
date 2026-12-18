@@ -10,7 +10,7 @@ import { Credits } from './components/credits/Credits'
 
 function App() {
 	return (
-		<div className="bg">
+		<>
 			<Nav />
 			<main id="home">
 				<Landing />
@@ -26,7 +26,7 @@ function App() {
 				<Contact />
 				<Credits />
 			</main>
-		</div>
+		</>
 	);
 }
 export default App

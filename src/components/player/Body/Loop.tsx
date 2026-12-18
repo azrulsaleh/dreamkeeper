@@ -26,7 +26,7 @@ function Loop() {
 
 	// The selected option sets whether playback wraps after the final track.
 	return (
-		<div className='_radio-buttons w-full max-w-87.5 h-6.25 bg-primary-2'>
+		<div className='_radio-buttons w-full max-w-87.5 h-6.25' style={{backgroundColor:"rgb(21,23,54)"}}>
 			{OPTIONS.map((mode, index) => (
 				<button
 					type="button"

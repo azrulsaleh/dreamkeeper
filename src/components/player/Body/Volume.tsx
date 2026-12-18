@@ -53,7 +53,7 @@ export function Volume_Stems() {
 									onDoubleClick={() => setStemVolume(index, 0)}
 									onChange={(e) => setStemVolume(index, parseFloat(e.target.value))}
 									className="_slider-v"
-								style={{ '--value': `${percentage}%` } as CSSProperties}
+									style={{ '--value': `${percentage}%` } as CSSProperties}
 								/>
 							</div>
 						</div>

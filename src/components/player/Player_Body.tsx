@@ -1,7 +1,7 @@
-import Loop from './Body/Loop'
-import { Volume_Stems, Volume_Noise } from './Body/Volume'
-import Filter from './Body/Filter'
-import NoiseType from './Body/NoiseType'
+import Loop from './body/Loop'
+import { Volume_Stems, Volume_Noise } from './body/Volume'
+import Filter from './body/Filter'
+import NoiseType from './body/NoiseType'
 
 function Player_Body() {
 	// Place each settings control into its named area in the player grid.

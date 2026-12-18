@@ -1,0 +1,41 @@
+._radio-buttons {
+	display: flex;
+	min-height: 1.5625rem;
+	border: 1px solid var(--color-primary-7);
+	border-radius: 1rem;
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+}
+
+._radio-button {
+	min-height: 1.5625rem;
+	border-radius: 0.75rem;
+	cursor: pointer;
+	transition-duration: 200ms;
+	transition-behavior: allow-discrete;
+}
+
+._radio-button:hover {
+	border: 2px solid var(--color-primary-18);
+}
+
+._radio-button:focus-visible,
+._transport-button:focus-visible {
+	outline: 2px solid var(--color-secondary-14);
+	outline-offset: 4px;
+}
+
+._transport-button {
+	border: 0;
+	background: transparent;
+	cursor: pointer;
+}
+
+._radio-on {
+	background-color: var(--color-primary-8);
+	color: var(--color-neutral-9);
+}
+
+._radio-off {
+	color: var(--color-neutral-7);
+}

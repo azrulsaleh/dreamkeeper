@@ -1,8 +1,8 @@
 import { useRef } from 'react';
 import type { KeyboardEvent, RefObject, SyntheticEvent } from 'react';
 import WaveSurfer from 'wavesurfer.js';
-import Transport from './Header/Transport'
-import Waveform from './Header/Waveform'
+import Transport from './header/Transport'
+import Waveform from './header/Waveform'
 import type { TransportState } from '../../types'
 
 interface PlayerHeaderProps {

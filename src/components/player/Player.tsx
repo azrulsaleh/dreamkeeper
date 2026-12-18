@@ -1,6 +1,6 @@
 import Player_Header from './Player_Header';
 import Player_Body from './Player_Body';
-import Loading from './Overlay/Loading';
+import Loading from './overlay/Loading';
 import { usePlayerEngine } from '../../hooks/usePlayerEngine';
 
 function formatTime(seconds: number) {
