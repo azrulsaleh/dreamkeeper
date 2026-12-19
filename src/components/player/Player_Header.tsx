@@ -113,7 +113,7 @@ const Player_Header = ({
 						onChange={onClickDrag}
 						onMouseUp={onClickUp}
 						onKeyUp={onKeyUp}
-						className="_slider-h w-full"
+						className="_slider-h w-full cursor-pointer hover:opacity-80"
 					/>
 				</div>
 			</div>

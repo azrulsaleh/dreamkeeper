@@ -41,7 +41,6 @@ function NoiseType() {
 							onClick={() => setActiveNoise(activeNoise === n.id ? 'off' : n.id)}
 							className={`
 								_radio-button flex-1 max-w-25
-								hover:border-2 hover:border-primary-18
 								${
 									activeNoise === n.id
 									? '_radio-on'

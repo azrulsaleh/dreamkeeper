@@ -24,25 +24,18 @@ export const Pause_Icon = ({
 				x="4" y="4"
 				className={`
 					${isActive ? "fill-primary-3" : "fill-primary-7"}
-					stroke-primary-9 group-hover:stroke-primary-18 stroke-1 group-hover:stroke-2
-					transition-colors duration-200
+					stroke-primary-9 stroke-1
 				`}
 			/>
  			<rect
  				height="13" width="3"
  				x="20" y="17" rx="1"
- 				className={`
-					${isActive ? "fill-primary-16" : "fill-primary-18"} group-hover:fill-primary-16
-					transition-colors duration-200
-				`}
+ 				className={`${isActive ? "fill-primary-16" : "fill-primary-18"}`}
  			/>
  			<rect
  				height="13" width="3"
  				x="26" y="17" rx="1"
- 				className={`
-					${isActive ? "fill-primary-16" : "fill-primary-18"} group-hover:fill-primary-16
-					transition-colors duration-200
-				`}
+ 				className={`${isActive ? "fill-primary-16" : "fill-primary-18"}`}
  			/>
 		</svg>
 	);

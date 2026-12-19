@@ -89,7 +89,7 @@ const Waveform = ({wavesurferRef, handleSeek, duration, waveformPeaks}: Waveform
 	return (
 		<div
 			ref={containerRef} 
-			className='w-full h-15 cursor-pointer touch-none'
+			className='w-full h-15 cursor-pointer touch-none hover:opacity-80 transition-all'
 			aria-hidden="true"
 			onPointerDown={onClickDown}
 			onPointerMove={onClickDrag}

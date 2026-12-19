@@ -42,8 +42,19 @@
 		gap: 1rem;
 	}
 }
+.stream-grid a {
+	transition: all 200ms;
+	cursor: pointer;
+}
+.stream-grid a:hover {
+	opacity: 80%;
+	scale: 0.975;
+}
+.stream-grid a:active {
+	scale: 0.95;
+}
 @media(min-width:699px) {
-	.stream-grid a:nth-child(4) {
+	.stream-grid a:nth-child(4)::before {
 		content: "";
 		position: absolute;
 		left: 0;

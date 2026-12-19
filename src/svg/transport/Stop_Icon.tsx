@@ -24,16 +24,12 @@ export const Stop_Icon = ({
 				x="5" y="5"
 				className={`
 					${isActive ? "fill-primary-3" : "fill-primary-7"}
-					stroke-primary-9 group-hover:stroke-primary-18 stroke-1 group-hover:stroke-2
-					transition-colors duration-200
+					stroke-primary-9 stroke-1
 			`}/>
 			<rect
 				height="15" width="15" rx="2"
 				x="17" y="17"
-				className={`
-					${isActive ? "fill-primary-16" : "fill-primary-18"} group-hover:fill-primary-16
-					transition-colors duration-200
-			`}/>
+				className={`${isActive ? "fill-primary-16" : "fill-primary-18"}`}/>
 		</svg>
 	);
 };

@@ -18,7 +18,7 @@ export const Landing = () => {
 			<p className="sublead">A customizable lullaby experience guided by research, and designed for comfort.</p>
 			<div className="actions">
 				<a href="#player" className="button">Try the player</a>
-				<a href="#player" className="button outline">
+				<a href="#player" className="button outline" style={{outlineWidth:"2px"}}>
 					<span className="symbol">▶</span>
 					Listen to a sample
 				</a>

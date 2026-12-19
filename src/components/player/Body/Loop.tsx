@@ -37,7 +37,6 @@ function Loop() {
 					onClick={() => setLooping(mode.value)}
 					className={`
 						_radio-button flex-1 max-w-43.75
-						hover:border-2 hover:border-primary-18
 						${isLooping === mode.value
 							? '_radio-on'
 							: '_radio-off'

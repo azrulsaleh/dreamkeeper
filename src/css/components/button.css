@@ -11,10 +11,17 @@
 	cursor: pointer;
 	gap: 0.4rem;
 	white-space: nowrap;
+	transition: all 200ms;
 }
-.button:focus {
+.button:focus-visible {
 	outline-offset: 6px;
 	outline: 2px solid var(--color-alt);
+}
+.button:hover {
+	opacity: 80%;
+}
+.button:active {
+	scale: 0.95;
 }
 
 .button.outline {
@@ -22,8 +29,7 @@
 	outline-color: transparent;
 	border: 1px solid var(--color-main);
 }
-.button.outline:focus {
+.button.outline:focus-visible {
 	outline-offset: 6px;
 	outline-color: var(--color-alt);
-	outline-width: 2px !important;
 }

@@ -47,7 +47,13 @@
 .sticky-nav .menu-toggle {
 	display: none;
 }
-.sticky-nav .menu-toggle:focus {
+.sticky-nav .menu-toggle:hover {
+	opacity: 80%;
+}
+.sticky-nav .menu-toggle:active {
+	scale: 0.95;
+}
+.sticky-nav .menu-toggle:focus-visible {
 	outline: 2px solid var(--color-alt);
 	border-radius: 0.25rem;
 }

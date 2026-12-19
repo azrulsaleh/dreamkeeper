@@ -16,7 +16,10 @@
 }
 
 ._radio-button:hover {
-	border: 2px solid var(--color-primary-18);
+	opacity: 80%;
+}
+._radio-button:active {
+	scale: 0.95;
 }
 
 ._radio-button:focus-visible,
@@ -25,10 +28,18 @@
 	outline-offset: 4px;
 }
 
+
 ._transport-button {
 	border: 0;
 	background: transparent;
 	cursor: pointer;
+	transition: all 200ms;
+}
+._transport-button:hover {
+	opacity: 80%;
+}
+._transport-button:active {
+	scale: 0.95;
 }
 
 ._radio-on {
