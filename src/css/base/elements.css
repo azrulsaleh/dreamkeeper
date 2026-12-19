@@ -38,6 +38,23 @@ body::before {
 	outline-offset: 3px;
 }
 
+.scroll-reveal:not(.is-visible) {
+	opacity: 0;
+	transform: translateY(1rem);
+	transition: opacity 600ms ease, transform 600ms ease;
+}
+
+.scroll-reveal.is-visible {
+	opacity: 1;
+	transform: translateY(0);
+	transition: opacity 600ms ease, transform 600ms ease;
+}
+
+.scroll-reveal:focus-within {
+	opacity: 1;
+	transform: translateY(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;
@@ -45,6 +62,13 @@ body::before {
 
 	body::before {
 		animation: none;
+	}
+
+	.scroll-reveal:not(.is-visible),
+	.scroll-reveal.is-visible {
+		opacity: 1;
+		transform: none;
+		transition: none;
 	}
 }
 
