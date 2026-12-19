@@ -57,11 +57,7 @@ const Player_Header = ({
 	};
 
 	return (
-		<div className='
-			flex flex-col gap-1
-			p-5
-			relative
-		'>
+		<div data-reveal className='flex flex-col gap-1 p-5 relative'>
 			<div className='top'>
 				<div className='
 					place-content-center place-items-center gap-1

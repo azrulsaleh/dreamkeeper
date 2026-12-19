@@ -37,7 +37,22 @@
 	grid-template-columns: repeat(3,1fr);
 	grid-template-areas: "credit-a credit-b credit-c";
 	padding-bottom: 1rem;
-	border-bottom: 1px solid var(--color-main-light);
+	position: relative;
+}
+.credits ul::before {
+	content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+        to right,
+        transparent,
+        var(--color-main-light) 25%,
+        var(--color-main-light) 75%,
+        transparent
+    );
 }
 .credits ul>li:nth-child(1) {
 	grid-area: credit-a;
@@ -52,12 +67,26 @@
 	margin-right: 1rem;
 }
 .credits ul>li:nth-child(2) {
-	border-left: 1px solid var(--color-main-light);
 	margin-right: 1rem;
 	padding-left: 1rem;
 }
+.credits ul>li:nth-child(2)::before,
+.credits ul>li:nth-child(3)::before {
+	content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 1px;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--color-main-light) 25%,
+        var(--color-main-light) 75%,
+        transparent
+    );
+}
 .credits ul>li:nth-child(3) {
-	border-left: 1px solid var(--color-main-light);
 	padding-left: 1rem;
 }
 .credits .ack {
@@ -97,9 +126,25 @@
 		margin-right: 1rem;
 	}
 	.credits ul>li:nth-child(2) {
-		border-left: 1px solid var(--color-main);
 		margin-left: 0;
+		position: relative;
 	}
+	.credits ul>li:nth-child(2)::before {
+		content: "";
+		position: absolute;
+		left: 0;
+		top: 0;
+		height: 100%;
+		width: 1px;
+		background: linear-gradient(
+			to bottom,
+			transparent,
+			var(--color-main-light) 25%,
+			var(--color-main-light) 75%,
+			transparent
+		);
+	}
+	
 	.credits ul>li:nth-child(3) {
 		border-left: none;
 		margin-top: 1rem;
@@ -122,10 +167,26 @@
 	.credits ul>li:nth-child(2),
 	.credits ul>li:nth-child(3) {
 		border-left: none;
-		border-top: 1px solid var(--color-main);
 		padding-left: 0;
 		padding-top: 1rem;
 		margin-left: 0;
 		margin-top: 1rem;
+		position: relative;
+	}
+	.credits ul>li:nth-child(2)::before,
+	.credits ul>li:nth-child(3)::before {
+		content: "";
+		position: absolute;
+		left: 0;
+		top: 0;
+		height: 1px;
+		width: 100%;
+		background: linear-gradient(
+			to right,
+			transparent,
+			var(--color-main-light) 25%,
+			var(--color-main-light) 75%,
+			transparent
+		);
 	}
 }

@@ -47,7 +47,7 @@ body::before {
 .scroll-reveal.is-visible {
 	opacity: 1;
 	transform: translateY(0);
-	transition: opacity 600ms ease, transform 600ms ease;
+	transition: opacity 600ms ease var(--reveal-delay, 0ms), transform 600ms ease var(--reveal-delay, 0ms);
 }
 
 .scroll-reveal:focus-within {

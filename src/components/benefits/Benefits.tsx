@@ -6,21 +6,21 @@ export const Benefits = () => {
 	return (
 		<section className="content-area">
 			<div className="panel benefits">
-				<div>
+				<div data-reveal>
 					<MusicNote />
 					<span>
 						<b>Beautiful music</b>
 						<small>Gentle, evolving compositions that support rest</small>
 					</span>
 				</div>
-				<div>
+				<div data-reveal>
 					<Wave />
 					<span>
 						<b>Calming sounds</b>
 						<small>Nature and noise profiles to soothe and settle</small>
 					</span>
 				</div>
-				<div>
+				<div data-reveal>
 					<Faders />
 					<span>
 						<b>Shape the sound</b>

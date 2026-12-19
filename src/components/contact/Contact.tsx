@@ -26,38 +26,38 @@ export const Contact = () => {
 		<section id="contact" aria-labelledby="contact-heading" className="content-area">
 			<div className="contact panel">
 				<div className="info">
-					<h2 id="contact-heading">We'd love to hear from you</h2>
-					<p>Have a question, feedback, or just want to say hello? We're here to help.</p>
-					<div className="item">
+					<h2 data-reveal id="contact-heading">We'd love to hear from you</h2>
+					<p data-reveal>Have a question, feedback, or just want to say hello? We're here to help.</p>
+					<div data-reveal className="item">
 						<span>♫</span>
 						<span>Email</span>
 						<a href="mailto:hello@dreamkeeper.com">hello@dreamkeeper.com</a>
 					</div>
-					<div className="item">
+					<div data-reveal className="item">
 						<span>♫</span>
 						<span>Response time</span>
 						<span style={{color:"var(--color-main)"}}>We aim to reply within 2-3 business days</span>
 					</div>
 				</div>
 				<form onSubmit={handleSubmit}>
-					<label>
+					<label data-reveal>
 						Name
 						<input name="name" autoComplete="name" required placeholder="Your name"/>
 					</label>
-					<label>
+					<label data-reveal>
 						Email
 						<input name="email" type="email" autoComplete="email" required placeholder="Your email"/>
 					</label>
-					<label className="wide">
+					<label data-reveal className="wide">
 						Subject
 						<input name="subject" required placeholder="How can we help?"/>
 					</label>
-					<label className="wide">
+					<label data-reveal className="wide">
 						Message
 						<textarea name="message" required placeholder="Type your message here…"/>
 					</label>
-					<button className="button wide" type="submit">Send message ➤</button>
-					<small className="wide">🔒 We respect your privacy and never share your information.</small>
+					<button data-reveal className="button wide" type="submit">Send message ➤</button>
+					<small data-reveal className="wide">🔒 We respect your privacy and never share your information.</small>
 					{status && <small className="wide" role="status" aria-live="polite">{status}</small>}
 				</form>
 			</div>

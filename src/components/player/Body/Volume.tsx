@@ -37,7 +37,7 @@ export function Volume_Stems() {
 				const percentage = ((volumes[index] - min) / (max - min)) * 100;
 
 				return (
-					<div key={stem.label} className='_parent _bg-volume my-auto'>
+					<div data-reveal key={stem.label} className='_parent _bg-volume my-auto'>
 						<div className='_child z-10 flex flex-col gap-2'>
 							<h3 className='text-center pt-3 text-primary-12'>{stem.label}</h3>
 							<div className='_bg-slider'>
@@ -76,7 +76,7 @@ export function Volume_Noise() {
 	const percentage = ((noiseVolume - min) / (max - min)) * 100;
 	// Noise uses the same decibel range as the music stems.
 	return (
-		<div className='_parent _bg-volume my-auto'>
+		<div data-reveal className='_parent _bg-volume my-auto'>
 			<div className='_child z-10 flex flex-col gap-2'>
 				<h3 className='text-center pt-3 text-primary-12'>Noise</h3>
 				<div className='_bg-slider'>
@@ -95,7 +95,7 @@ export function Volume_Noise() {
 					/>
 				</div>
 			</div>
-			<div className="_child z-0">
+			<div data-reveal className="_child z-0">
 				<Bg_Stems/>
 			</div>
 		</div>

@@ -9,7 +9,7 @@ function Player_Body() {
 		<div className='bento_body'>
 			<div className='[grid-area:box-loop]'>
 				<div className='grid-container px-5'>
-					<div className='child z-10 m-auto flex justify-center w-full -translate-y-2'>
+					<div data-reveal className='child z-10 m-auto flex justify-center w-full -translate-y-2'>
 						<Loop />
 					</div>
 				</div>

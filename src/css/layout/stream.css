@@ -44,17 +44,37 @@
 }
 @media(min-width:699px) {
 	.stream-grid a:nth-child(4) {
-		border-left: 1px solid var(--color-main-light);
+		content: "";
+		position: absolute;
+		left: 0;
+		top: 0;
+		height: 100%;
+		width: 1px;
+		background: linear-gradient(
+			to bottom,
+			transparent,
+			var(--color-main-light) 25%,
+			var(--color-main-light) 75%,
+			transparent
+		);
 	}
 }
-.stream-grid a:nth-child(2) {
-	border-left: 1px solid var(--color-main-light);
-}
-.stream-grid a:nth-child(3) {
-	border-left: 1px solid var(--color-main-light);
-}
-.stream-grid a:nth-child(5) {
-	border-left: 1px solid var(--color-main-light);
+.stream-grid a:nth-child(2)::before,
+.stream-grid a:nth-child(3)::before,
+.stream-grid a:nth-child(5)::before {
+	content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 1px;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--color-main-light) 25%,
+        var(--color-main-light) 75%,
+        transparent
+    );
 }
 
 .stream-grid a {
@@ -63,6 +83,43 @@
 	text-align: center;
 	outline-offset: 0;
 	align-content: center;
+}
+
+.stream.is-visible .stream-grid a {
+	animation: stream-link-enter 600ms ease both;
+}
+
+.stream.is-visible .stream-grid a:nth-child(2) {
+	animation-delay: 120ms;
+}
+
+.stream.is-visible .stream-grid a:nth-child(3) {
+	animation-delay: 240ms;
+}
+
+.stream.is-visible .stream-grid a:nth-child(4) {
+	animation-delay: 360ms;
+}
+
+.stream.is-visible .stream-grid a:nth-child(5) {
+	animation-delay: 480ms;
+}
+
+@keyframes stream-link-enter {
+	from {
+		opacity: 0;
+		transform: translateY(1rem);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.stream.is-visible .stream-grid a {
+		animation: none;
+	}
 }
 .stream-grid a:focus {
 	border-radius: 1rem;

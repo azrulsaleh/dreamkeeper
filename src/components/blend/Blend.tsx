@@ -9,10 +9,10 @@ const blends = [
 export const Blend = () => {
 	return (
 		<>
-			<h2 style={{textAlign:"center", fontSize:"1.5rem"}}>Choose a blend</h2>
+			<h2 data-reveal style={{textAlign:"center", fontSize:"1.5rem"}}>Choose a blend</h2>
 			<div className="blend-grid">
 				{blends.map(([image,title,desc])=>
-					<article className="blend-card" key={image}>
+					<article data-reveal className="blend-card" key={image}>
 						<img src={`pictures/03.BlendPresets/${image}`} alt={`${title} blend artwork`}/>
 						<div className="info">
 							<h3>{title}</h3>

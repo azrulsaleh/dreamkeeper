@@ -35,11 +35,11 @@ export const Credits = () => {
 			<div className="credits panel">
 				<div className="info">
 					<div className='details'>
-						<h2>Made with care</h2>
-						<h3>Meet the creators behind Dreamkeeper</h3>
-						<p>We're composers, musicians, artists and dreamers, creating gentle sound worlds to help little ones rest and recharge.</p>
+						<h2 data-reveal>Made with care</h2>
+						<h3 data-reveal>Meet the creators behind Dreamkeeper</h3>
+						<p data-reveal>We're composers, musicians, artists and dreamers, creating gentle sound worlds to help little ones rest and recharge.</p>
 					</div>
-					<img
+					<img data-reveal
 						src={`pictures/07.Credits/credits.webp`}
 						alt="Dreamkeeper creators Adam Burgess, Anita Quayle and Bronwyn Rose"
 					/>
@@ -47,7 +47,7 @@ export const Credits = () => {
 				<div className="panel">
 					<ul>
 						{acknowledgement.map(([title, people]) =>
-							<li key={title}>
+							<li data-reveal key={title}>
 								<h6 style={{color:"var(--color-main"}}>{title}</h6>
 								<div className="ack">
 									{people.map(([name, role]) => 
@@ -60,7 +60,7 @@ export const Credits = () => {
 							</li>
 						)}
 					</ul>
-					<img
+					<img data-reveal
 						src={`pictures/08.CreativeAustraliaAcknowledgement/creativeaustralia.webp`}
 						alt="Australian Government and Creative Australia"
 					/>

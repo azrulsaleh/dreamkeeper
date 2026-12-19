@@ -9,10 +9,10 @@ export const Instructions = () => {
 	return (
 		<section className="content-area relative">
 			<div className="panel">
-				<h2 style={{fontSize:"1.125rem", marginBottom:"1rem"}}>Create the perfect music for your child</h2>
+				<h2 data-reveal className="instructions-title">Create the perfect music for your child</h2>
 				<div className="instructions">
 					{steps.map(([image,title,desc])=>
-						<article key={image}>
+						<article data-reveal key={image}>
 							<img
 								src={`pictures/05.MoreControl/${image}`}
 								alt=""
@@ -26,7 +26,7 @@ export const Instructions = () => {
 					)}
 				</div>
 			</div>
-			<img
+			<img data-reveal
 				src={`pictures/05.MoreControl/AnimalsWithBook.webp`}
 				alt="Illustrated bedtime storybook"
 				className="instructions-art"

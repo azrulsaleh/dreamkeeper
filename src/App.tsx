@@ -29,19 +29,35 @@ function App() {
 				const target = entry.target as HTMLElement;
 				if (entry.isIntersecting) {
 					target.classList.add('is-visible');
+					target.querySelectorAll<HTMLElement>('[data-reveal-child]').forEach(child => child.classList.add('is-visible'));
 				} else if (
 					scrollDirection === 'up' &&
 					entry.boundingClientRect.top >= window.innerHeight
 				) {
 					target.classList.remove('is-visible');
+					target.querySelectorAll<HTMLElement>('[data-reveal-child]').forEach(child => child.classList.remove('is-visible'));
 				}
 			});
 		}, { threshold: 0.12 });
 		
-		const targets = document.querySelectorAll<HTMLElement>('main > section, .blend-card, .instructions article, .player.relative');
+		const targets = document.querySelectorAll<HTMLElement>('[data-reveal], [data-reveal-group]');
+		const sectionTargets = new Map<HTMLElement, HTMLElement[]>();
 		targets.forEach(target => {
-			target.classList.add('scroll-reveal');
+			if (target.hasAttribute('data-reveal')) {
+				target.classList.add('scroll-reveal');
+				const section = target.closest<HTMLElement>('section');
+				if (section) {
+					const items = sectionTargets.get(section) ?? [];
+					items.push(target);
+					sectionTargets.set(section, items);
+				}
+			}
 			observer.observe(target);
+		});
+		sectionTargets.forEach(items => {
+			items.forEach((item, index) => {
+				item.style.setProperty('--reveal-delay', `${index * 100}ms`);
+			});
 		});
 
 		return () => {
