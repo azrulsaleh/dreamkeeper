@@ -9,7 +9,7 @@ const blends = [
 ]
 
 export const Blend = () => {
-	const applyBlendPreset = usePlayerSettingsStore(state => state.applyBlendPreset);
+	const applyBlendPreset = usePlayerSettingsStore(state => state.animateBlendPreset);
 
 	return (
 		<>

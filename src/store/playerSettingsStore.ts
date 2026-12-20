@@ -4,6 +4,15 @@ import type { FilterMode, NoiseMode } from '../types';
 
 export type StemVolumes = [number, number, number, number];
 
+let presetAnimationFrame: number | null = null;
+
+function cancelPresetAnimation() {
+	if (presetAnimationFrame !== null) {
+		cancelAnimationFrame(presetAnimationFrame);
+		presetAnimationFrame = null;
+	}
+}
+
 const BLEND_PRESETS: Array<{
 	volumes: StemVolumes;
 	activeFilter: FilterMode;
@@ -32,6 +41,7 @@ interface PlayerSettingsStore extends PersistedPlayerSettings {
 	setActiveNoise: (activeNoise: NoiseMode) => void;
 	setNoiseVolume: (noiseVolume: number) => void;
 	applyBlendPreset: (blendIndex: number) => void;
+	animateBlendPreset: (blendIndex: number) => void;
 }
 
 const DEFAULT_SETTINGS: PersistedPlayerSettings = {
@@ -78,24 +88,59 @@ function normalizeSettings(value: unknown): PersistedPlayerSettings {
 
 export const usePlayerSettingsStore = create<PlayerSettingsStore>()(
 	persist(
-		set => ({
+		(set, get) => ({
 			...DEFAULT_SETTINGS,
-			setStemVolume: (index, volume) => set(state => {
+			setStemVolume: (index, volume) => {
+				cancelPresetAnimation();
+				set(state => {
 				if (!Number.isInteger(index) || index < 0 || index >= state.volumes.length)
 					return state;
 
 				const volumes = [...state.volumes] as StemVolumes;
 				volumes[index] = clampDecibels(volume);
 				return { volumes };
-			}),
+				});
+			},
 			setLooping: isLooping => set({ isLooping }),
 			setActiveFilter: activeFilter => set({ activeFilter }),
 			setActiveNoise: activeNoise => set({ activeNoise }),
-			setNoiseVolume: noiseVolume => set({ noiseVolume: clampDecibels(noiseVolume) }),
+			setNoiseVolume: noiseVolume => {
+				cancelPresetAnimation();
+				set({ noiseVolume: clampDecibels(noiseVolume) });
+			},
 			applyBlendPreset: blendIndex => {
+				cancelPresetAnimation();
 				if (!Number.isInteger(blendIndex) || blendIndex < 0 || blendIndex >= BLEND_PRESETS.length)
 					return;
 				set(BLEND_PRESETS[blendIndex]);
+			},
+			animateBlendPreset: blendIndex => {
+				if (!Number.isInteger(blendIndex) || blendIndex < 0 || blendIndex >= BLEND_PRESETS.length)
+					return;
+
+				cancelPresetAnimation();
+				const preset = BLEND_PRESETS[blendIndex];
+				const start = get();
+				set({ activeFilter: preset.activeFilter, activeNoise: preset.activeNoise });
+
+				const duration = 1200;
+				let startTime: number | undefined;
+				const animate = (time: number) => {
+					startTime ??= time;
+					const progress = Math.min((time - startTime) / duration, 1);
+					const eased = 1 - Math.pow(1 - progress, 3);
+					const volumes = start.volumes.map((value, index) =>
+						value + (preset.volumes[index] - value) * eased
+					) as StemVolumes;
+					const noiseVolume = start.noiseVolume + (preset.noiseVolume - start.noiseVolume) * eased;
+					set({ volumes, noiseVolume });
+
+					if (progress < 1)
+						presetAnimationFrame = requestAnimationFrame(animate);
+					else
+						presetAnimationFrame = null;
+				};
+				presetAnimationFrame = requestAnimationFrame(animate);
 			},
 		}),
 		{
