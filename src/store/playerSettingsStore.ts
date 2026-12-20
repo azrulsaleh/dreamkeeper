@@ -4,6 +4,19 @@ import type { FilterMode, NoiseMode } from '../types';
 
 export type StemVolumes = [number, number, number, number];
 
+const BLEND_PRESETS: Array<{
+	volumes: StemVolumes;
+	activeFilter: FilterMode;
+	noiseVolume: number;
+	activeNoise: NoiseMode;
+}> = [
+	{ volumes: [0, -10, -15, -5], activeFilter: 'gentle', noiseVolume: -30, activeNoise: 'brown' },
+	{ volumes: [-15, -5, -10, 0], activeFilter: 'warm', noiseVolume: -35, activeNoise: 'pink' },
+	{ volumes: [-5, 0, -15, -10], activeFilter: 'deep', noiseVolume: -45, activeNoise: 'white' },
+	{ volumes: [-10, -15, 0, -5], activeFilter: 'gentle', noiseVolume: -35, activeNoise: 'brown' },
+	{ volumes: [0, 0, 0, 0], activeFilter: 'off', noiseVolume: 0, activeNoise: 'off' },
+];
+
 interface PersistedPlayerSettings {
 	volumes: StemVolumes;
 	isLooping: boolean;
@@ -18,6 +31,7 @@ interface PlayerSettingsStore extends PersistedPlayerSettings {
 	setActiveFilter: (activeFilter: FilterMode) => void;
 	setActiveNoise: (activeNoise: NoiseMode) => void;
 	setNoiseVolume: (noiseVolume: number) => void;
+	applyBlendPreset: (blendIndex: number) => void;
 }
 
 const DEFAULT_SETTINGS: PersistedPlayerSettings = {
@@ -78,6 +92,11 @@ export const usePlayerSettingsStore = create<PlayerSettingsStore>()(
 			setActiveFilter: activeFilter => set({ activeFilter }),
 			setActiveNoise: activeNoise => set({ activeNoise }),
 			setNoiseVolume: noiseVolume => set({ noiseVolume: clampDecibels(noiseVolume) }),
+			applyBlendPreset: blendIndex => {
+				if (!Number.isInteger(blendIndex) || blendIndex < 0 || blendIndex >= BLEND_PRESETS.length)
+					return;
+				set(BLEND_PRESETS[blendIndex]);
+			},
 		}),
 		{
 			name: 'dreamkeeper-player-settings',

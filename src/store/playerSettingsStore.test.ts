@@ -76,6 +76,50 @@ describe('player settings store', () => {
 		});
 	});
 
+	it('applies the explicit settings for each blend preset', () => {
+		const { applyBlendPreset } = usePlayerSettingsStore.getState();
+
+		applyBlendPreset(0);
+		expect(usePlayerSettingsStore.getState()).toMatchObject({
+			volumes: [0, -10, -15, -5],
+			noiseVolume: -30,
+			activeFilter: 'gentle',
+			activeNoise: 'brown',
+		});
+
+		applyBlendPreset(1);
+		expect(usePlayerSettingsStore.getState()).toMatchObject({
+			volumes: [-15, -5, -10, 0],
+			noiseVolume: -35,
+			activeFilter: 'warm',
+			activeNoise: 'pink',
+		});
+
+		applyBlendPreset(2);
+		expect(usePlayerSettingsStore.getState()).toMatchObject({
+			volumes: [-5, 0, -15, -10],
+			noiseVolume: -45,
+			activeFilter: 'deep',
+			activeNoise: 'white',
+		});
+
+		applyBlendPreset(3);
+		expect(usePlayerSettingsStore.getState()).toMatchObject({
+			volumes: [-10, -15, 0, -5],
+			noiseVolume: -35,
+			activeFilter: 'gentle',
+			activeNoise: 'brown',
+		});
+
+		applyBlendPreset(4);
+		expect(usePlayerSettingsStore.getState()).toMatchObject({
+			volumes: [0, 0, 0, 0],
+			noiseVolume: 0,
+			activeFilter: 'off',
+			activeNoise: 'off',
+		});
+	});
+
 	it('normalizes malformed persisted settings and fills missing values with defaults', async () => {
 		storage.set('dreamkeeper-player-settings', JSON.stringify({
 			state: {

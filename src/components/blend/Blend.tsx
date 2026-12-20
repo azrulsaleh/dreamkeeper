@@ -1,3 +1,5 @@
+import { usePlayerSettingsStore } from '../../store/playerSettingsStore';
+
 const blends = [
 	['BlueBearReading.webp', 'Soft and minimal', 'A gentle blend with space to breathe'],
 	['FairyCastle.webp', 'Soft and minimal', 'A gentle blend with space to breathe'],
@@ -7,11 +9,13 @@ const blends = [
 ]
 
 export const Blend = () => {
+	const applyBlendPreset = usePlayerSettingsStore(state => state.applyBlendPreset);
+
 	return (
 		<>
 			<h2 data-reveal style={{textAlign:"center", fontSize:"1.5rem"}}>Choose a blend</h2>
 			<div className="blend-grid">
-				{blends.map(([image,title,desc])=>
+				{blends.map(([image,title,desc], index)=>
 					<article data-reveal className="blend-card" key={image}>
 						<img src={`pictures/03.BlendPresets/${image}`} alt={`${title} blend artwork`}/>
 						<div className="info">
@@ -19,10 +23,9 @@ export const Blend = () => {
 							<p>{desc}</p>
 							<button
 								type="button"
-								disabled
-								className="
-									button small
-							">
+								onClick={() => applyBlendPreset(index)}
+								className="button small"
+							>
 								{`Try this blend ➤`}
 							</button>
 						</div>
