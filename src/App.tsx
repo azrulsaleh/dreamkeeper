@@ -53,7 +53,7 @@ function App() {
 		});
 		sectionTargets.forEach(items => {
 			items.forEach((item, index) => {
-				item.style.setProperty('--reveal-delay', `${index * 100}ms`);
+				item.style.setProperty('--reveal-delay', `${index * 40}ms`);
 			});
 		});
 

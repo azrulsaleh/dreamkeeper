@@ -27,7 +27,7 @@ function Filter() {
 		<div data-reveal className='flex flex-col gap-2'>
 			<h3 id="filter-options-label" className='pl-2.5 text-neutral-7'>Filters</h3>
 			<div className='grid-container max-w-75'>
-				<div className='child z-10 _radio-buttons' role="group" aria-labelledby="filter-options-label">
+				<div className='child z-10 _radio-buttons w-54' role="group" aria-labelledby="filter-options-label">
 					{filters.map((f, index) => (
 						<button
 							type="button"
@@ -37,7 +37,7 @@ function Filter() {
 							onKeyDown={event => handleKeyDown(event, index)}
 							onClick={() => setActiveFilter(activeFilter === f.id ? 'off' : f.id)}
 							className={`
-								_radio-button flex-1 w-22
+								_radio-button flex-1 max-w-22
 								${
 									activeFilter === f.id 
 									? '_radio-on'

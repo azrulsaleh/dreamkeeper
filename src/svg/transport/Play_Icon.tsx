@@ -1,23 +1,18 @@
 interface TransportButtonProps {
-	w?: number;
-	h?: number;
 	isActive?: number;
 }
 
 export const Play_Icon = ({
-	w = 40, h = 40,
 	isActive = 0
 }: TransportButtonProps) => {
 	return (
 		<svg
-			height={h}
-			width={w}
 			fill="none"
 			viewBox="0 0 48 48"
 			xmlns="http://www.w3.org/2000/svg"
-			className="pointer-events-none overflow-visible"
 			aria-hidden="true"
 			focusable="false"
+			className="pointer-events-none overflow-visible"
 		>
 			<rect
 				height="40" width="40" rx="20"

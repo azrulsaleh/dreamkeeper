@@ -19,7 +19,7 @@ export const Landing = () => {
 			<div className="actions">
 				<a href="#player" className="button">Try the player</a>
 				<a href="#player" className="button outline" style={{outlineWidth:"2px"}}>
-					<span className="symbol">▶</span>
+					<span className="symbol">⏵</span>
 					Listen to a sample
 				</a>
 			</div>

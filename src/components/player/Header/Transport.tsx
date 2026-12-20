@@ -38,8 +38,8 @@ function Transport({
 			aria-label="Playback controls"
 			aria-orientation="horizontal"
 			className='
-				flex place-content-center place-items-center gap-2
-				h-auto w-72
+				flex place-content-center place-items-center gap-[clamp(0rem,1vw,0.5rem)]
+				h-auto w-full max-w-32
 		'>
 			<button
 				type="button"
@@ -48,7 +48,8 @@ function Transport({
 				aria-pressed={isPlaying}
 				onKeyDown={(event) => handleKeyDown(event, 0)}
 				onClick={handlePlay}
-				className="h-10 w-10 group _transport-button rounded-full p-0">
+				className="h-full w-full group _transport-button rounded-full p-0"
+			>
 				<Play_Icon isActive={isPlaying ? 0 : 1} />
 			</button>
 			<button
@@ -58,7 +59,7 @@ function Transport({
 				aria-pressed={isPaused}
 				onKeyDown={(event) => handleKeyDown(event, 1)}
 				onClick={handlePause}
-				className="h-10 w-10 group _transport-button rounded-full p-0">
+				className="h-full w-full group _transport-button rounded-full p-0">
 				<Pause_Icon isActive={isPaused ? 0 : 1} />
 			</button>
 			<button
@@ -68,7 +69,7 @@ function Transport({
 				aria-pressed={isStopped}
 				onKeyDown={(event) => handleKeyDown(event, 2)}
 				onClick={handleStop}
-				className="h-10 w-10 group _transport-button rounded-full p-0">
+				className="h-full w-full group _transport-button rounded-full p-0">
 				<Stop_Icon isActive={isStopped ? 0 : 1} />
 			</button>
 		</div>

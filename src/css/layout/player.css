@@ -30,7 +30,6 @@
 	.player .top>div:nth-child(1),
 	.player .top>div:nth-child(2) {
 		display: none;
-		background-color: red;
 	}
 }
 

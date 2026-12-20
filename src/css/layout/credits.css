@@ -151,6 +151,9 @@
 		margin-left: 0;
 		padding-left: 0;
 	}
+	.credits ul>li:nth-child(3)::before {
+		background: none;
+	}
 }
 @media (max-width:549px) {
 	.credits ul {
