@@ -43,12 +43,21 @@
 	}
 }
 .stream-grid a {
-	transition: all 200ms;
+	opacity: 0;
+	transform: translateY(1rem);
+	transition: opacity 600ms ease, transform 600ms ease, scale 200ms ease;
 	cursor: pointer;
 }
-.stream-grid a:hover {
-	opacity: 80%;
+.stream.is-visible .stream-grid a {
+	opacity: 1;
+	transform: translateY(0);
+	transition-delay: var(--stream-reveal-delay, 0ms);
+}
+.stream-grid a:hover,
+.stream.is-visible .stream-grid a:hover {
+	opacity: 0.8;
 	scale: 0.975;
+	transition-delay: 0ms;
 }
 .stream-grid a:active {
 	scale: 0.95;
@@ -96,40 +105,28 @@
 	align-content: center;
 }
 
-.stream.is-visible .stream-grid a {
-	animation: stream-link-enter 600ms ease both;
-}
-
 .stream.is-visible .stream-grid a:nth-child(2) {
-	animation-delay: 120ms;
+	--stream-reveal-delay: 120ms;
 }
 
 .stream.is-visible .stream-grid a:nth-child(3) {
-	animation-delay: 240ms;
+	--stream-reveal-delay: 240ms;
 }
 
 .stream.is-visible .stream-grid a:nth-child(4) {
-	animation-delay: 360ms;
+	--stream-reveal-delay: 360ms;
 }
 
 .stream.is-visible .stream-grid a:nth-child(5) {
-	animation-delay: 480ms;
-}
-
-@keyframes stream-link-enter {
-	from {
-		opacity: 0;
-		transform: translateY(1rem);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
+	--stream-reveal-delay: 480ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.stream-grid a,
 	.stream.is-visible .stream-grid a {
-		animation: none;
+		transition: none;
+		opacity: 1;
+		transform: none;
 	}
 }
 .stream-grid a:focus {

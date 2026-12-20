@@ -30,12 +30,9 @@ function App() {
 				if (entry.isIntersecting) {
 					target.classList.add('is-visible');
 					target.querySelectorAll<HTMLElement>('[data-reveal-child]').forEach(child => child.classList.add('is-visible'));
-				} else if (
-					scrollDirection === 'up' &&
-					entry.boundingClientRect.top >= window.innerHeight
-				) {
-					target.classList.remove('is-visible');
-					target.querySelectorAll<HTMLElement>('[data-reveal-child]').forEach(child => child.classList.remove('is-visible'));
+				// } else if (scrollDirection === 'up' && entry.boundingClientRect.top >= window.innerHeight) {
+				// 	target.classList.remove('is-visible');
+				// 	target.querySelectorAll<HTMLElement>('[data-reveal-child]').forEach(child => child.classList.remove('is-visible'));
 				}
 			});
 		}, { threshold: 0.12 });
