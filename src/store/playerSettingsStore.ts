@@ -23,7 +23,7 @@ const BLEND_PRESETS: Array<{
 	{ volumes: [-15, -5, -10, 0], activeFilter: 'warm', noiseVolume: -35, activeNoise: 'pink' },
 	{ volumes: [-5, 0, -15, -10], activeFilter: 'deep', noiseVolume: -45, activeNoise: 'white' },
 	{ volumes: [-10, -15, 0, -5], activeFilter: 'gentle', noiseVolume: -35, activeNoise: 'brown' },
-	{ volumes: [0, 0, 0, 0], activeFilter: 'off', noiseVolume: -24, activeNoise: 'off' },
+	{ volumes: [0, 0, 0, 0], activeFilter: 'off', noiseVolume: -20, activeNoise: 'off' },
 ];
 
 interface PersistedPlayerSettings {

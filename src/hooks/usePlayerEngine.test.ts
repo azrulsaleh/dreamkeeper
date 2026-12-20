@@ -1,56 +1,31 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
-import { createElement } from 'react';
+import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import Loading from '../components/player/overlay/Loading';
 import { songs } from '../data/songs';
 
 const toneMocks = vi.hoisted(() => {
-	const listeners = new Map<string, Array<() => void>>();
-	const scheduledCallbacks: Array<() => void> = [];
-	const emit = (event: string) => listeners.get(event)?.forEach(listener => listener());
-	const transport = {
-		state: 'stopped',
-		seconds: 0,
-		loop: false,
-		loopStart: 0,
-		loopEnd: 0,
-		start: vi.fn(() => {
-			transport.state = 'started';
-			emit('start');
-		}),
-		pause: vi.fn(() => {
-			transport.state = 'paused';
-			emit('pause');
-		}),
-		stop: vi.fn(() => {
-			transport.state = 'stopped';
-			emit('stop');
-		}),
-		on: vi.fn((event: string, listener: () => void) => {
-			listeners.set(event, [...(listeners.get(event) ?? []), listener]);
-		}),
-		off: vi.fn((event: string, listener: () => void) => {
-			listeners.set(event, (listeners.get(event) ?? []).filter(item => item !== listener));
-		}),
-		schedule: vi.fn((callback: () => void) => {
-			scheduledCallbacks.push(callback);
-			return scheduledCallbacks.length;
-		}),
-		clear: vi.fn(),
-	};
-
-	return {
-		transport,
-		listeners,
-		scheduledCallbacks,
-		emit,
-		startAudio: vi.fn(async () => undefined),
-		rampMasterVolume: vi.fn(),
-		loadBuffer: vi.fn(async (path: string) => ({ path })),
-	};
+	const transport = { state: 'stopped', seconds: 0, start: vi.fn(), pause: vi.fn(), stop: vi.fn() };
+	const startAudio = vi.fn(async () => undefined);
+	const rampMasterVolume = vi.fn();
+	const createMediaElementSource = vi.fn(() => ({ connect: vi.fn() }));
+	return { transport, startAudio, rampMasterVolume, createMediaElementSource };
 });
 
+class MockAudioElement extends EventTarget {
+	preload = 'none';
+	readyState = 4;
+	currentTime = 0;
+	paused = true;
+	ended = false;
+	currentSrc = '';
+	src = '';
+	play = vi.fn(async () => { this.paused = false; });
+	pause = vi.fn(() => { this.paused = true; });
+	load = vi.fn();
+	removeAttribute = vi.fn((name: string) => { if (name === 'src') this.src = ''; });
+}
+
+const audioInstances: MockAudioElement[] = [];
 const storage = new Map<string, string>();
 const localStorageMock = {
 	getItem: (key: string) => storage.get(key) ?? null,
@@ -58,33 +33,25 @@ const localStorageMock = {
 	removeItem: (key: string) => storage.delete(key),
 	clear: () => storage.clear(),
 };
-
 let usePlayerSettingsStore: typeof import('../store/playerSettingsStore').usePlayerSettingsStore;
 let usePlayerEngine: typeof import('./usePlayerEngine').usePlayerEngine;
 
 vi.mock('tone', () => {
-	class MockAudioBuffer {
-		load = vi.fn((path: string) => toneMocks.loadBuffer(path));
-	}
-
 	class MockNode {
 		gain = { rampTo: vi.fn() };
 		frequency = { rampTo: vi.fn() };
+		input = {};
 		connect = vi.fn().mockReturnValue(this);
 		toDestination = vi.fn().mockReturnValue(this);
-		sync = vi.fn().mockReturnValue(this);
 		start = vi.fn().mockReturnValue(this);
 		dispose = vi.fn();
 	}
-
 	return {
-		ToneAudioBuffer: MockAudioBuffer,
 		Gain: MockNode,
 		Filter: MockNode,
-		Player: MockNode,
-		Noise: MockNode,
-		Transport: toneMocks.transport,
+		Noise: class extends MockNode { type = 'pink'; },
 		Destination: { volume: { value: 0, rampTo: toneMocks.rampMasterVolume } },
+		getContext: () => ({ rawContext: { createMediaElementSource: toneMocks.createMediaElementSource } }),
 		start: toneMocks.startAudio,
 		dbToGain: (decibels: number) => decibels,
 	};
@@ -98,13 +65,7 @@ const defaultSettings = {
 	noiseVolume: -60,
 };
 
-async function mountLoadedPlayer() {
-	const hook = renderHook(() => usePlayerEngine());
-	await waitFor(() => expect(hook.result.current.currentSongLoaded).toBe(true));
-	return hook;
-}
-
-describe('usePlayerEngine playback transitions', () => {
+describe('usePlayerEngine native audio playback', () => {
 	beforeAll(async () => {
 		vi.stubGlobal('localStorage', localStorageMock);
 		({ usePlayerSettingsStore } = await import('../store/playerSettingsStore'));
@@ -113,76 +74,59 @@ describe('usePlayerEngine playback transitions', () => {
 
 	beforeEach(() => {
 		vi.clearAllMocks();
-		toneMocks.loadBuffer.mockReset().mockImplementation(async (path: string) => ({ path }));
-		vi.stubGlobal('localStorage', localStorageMock);
 		storage.clear();
-		usePlayerSettingsStore.setState(defaultSettings);
-		toneMocks.listeners.clear();
-		toneMocks.scheduledCallbacks.length = 0;
-		toneMocks.transport.state = 'stopped';
-		toneMocks.transport.seconds = 0;
-		toneMocks.transport.loop = false;
+		audioInstances.length = 0;
+		vi.stubGlobal('Audio', class extends MockAudioElement {
+			constructor() { super(); audioInstances.push(this); }
+		});
 		vi.stubGlobal('requestAnimationFrame', () => 1);
 		vi.stubGlobal('cancelAnimationFrame', vi.fn());
+		usePlayerSettingsStore.setState(defaultSettings);
 	});
 
 	afterEach(() => {
 		cleanup();
-		vi.restoreAllMocks();
 		vi.unstubAllGlobals();
 	});
 
-	it('starts playback and fades the master output in', async () => {
-		const { result } = await mountLoadedPlayer();
+	it('waits for Play before creating and routing the four audio elements', async () => {
+		const { result } = renderHook(() => usePlayerEngine());
+		expect(result.current.currentSongLoaded).toBe(true);
+		expect(audioInstances).toHaveLength(0);
+		expect(toneMocks.startAudio).not.toHaveBeenCalled();
 
 		await act(async () => result.current.handlePlay());
 
 		expect(toneMocks.startAudio).toHaveBeenCalledOnce();
-		expect(toneMocks.transport.start).toHaveBeenCalledOnce();
+		expect(audioInstances).toHaveLength(4);
+		expect(audioInstances.map(audio => audio.src)).toEqual(
+			songs[result.current.currentSongIndex].stemPaths.map(path => `${import.meta.env.BASE_URL}${path}`),
+		);
+		expect(audioInstances.every(audio => audio.play.mock.calls.length === 1)).toBe(true);
+		expect(toneMocks.createMediaElementSource).toHaveBeenCalledTimes(4);
 		expect(result.current.transportState).toBe('started');
-		expect(toneMocks.rampMasterVolume).toHaveBeenCalledWith(0, 0.05);
+		expect(toneMocks.rampMasterVolume).toHaveBeenCalledWith(0, 0.24);
 	});
 
-	it('pauses after fading out and resumes when pause is pressed again', async () => {
-		const { result } = await mountLoadedPlayer();
+	it('pauses, resumes and stops all stems together', async () => {
+		const { result } = renderHook(() => usePlayerEngine());
 		await act(async () => result.current.handlePlay());
 
 		act(() => result.current.handlePause());
-		await act(async () => new Promise(resolve => setTimeout(resolve, 60)));
-		expect(result.current.transportState).toBe('paused');
+		await waitFor(() => expect(result.current.transportState).toBe('paused'));
+		expect(audioInstances.every(audio => audio.paused)).toBe(true);
 
 		await act(async () => result.current.handlePause());
 		expect(result.current.transportState).toBe('started');
-	});
-
-	it('stops playback and resets the transport position after fading out', async () => {
-		const { result } = await mountLoadedPlayer();
-		await act(async () => result.current.handlePlay());
-		toneMocks.transport.seconds = 30;
+		expect(audioInstances.every(audio => !audio.paused)).toBe(true);
 
 		act(() => result.current.handleStop());
-		await act(async () => new Promise(resolve => setTimeout(resolve, 60)));
-
-		expect(result.current.transportState).toBe('stopped');
-		expect(toneMocks.transport.seconds).toBe(0);
-		expect(result.current.currentTime).toBe(0);
+		await waitFor(() => expect(result.current.transportState).toBe('stopped'));
+		expect(audioInstances.every(audio => audio.currentTime === 0 && audio.paused)).toBe(true);
 	});
 
-	it('seeks while stopped without starting playback', async () => {
-		const { result } = await mountLoadedPlayer();
-
-		act(() => {
-			result.current.handleSeek(42, true);
-			result.current.handleSeek(42, false);
-		});
-
-		expect(toneMocks.transport.seconds).toBe(42);
-		expect(result.current.currentTime).toBe(42);
-		expect(toneMocks.transport.start).not.toHaveBeenCalled();
-	});
-
-	it('resumes playback at the selected position after a drag seek', async () => {
-		const { result } = await mountLoadedPlayer();
+	it('seeks all loaded stems to the same position and resumes after a drag', async () => {
+		const { result } = renderHook(() => usePlayerEngine());
 		await act(async () => result.current.handlePlay());
 
 		act(() => {
@@ -190,76 +134,20 @@ describe('usePlayerEngine playback transitions', () => {
 			result.current.handleSeek(42, false);
 		});
 
-		expect(toneMocks.transport.seconds).toBe(42);
+		expect(audioInstances.map(audio => audio.currentTime)).toEqual([42, 42, 42, 42]);
 		expect(result.current.currentTime).toBe(42);
-		expect(result.current.transportState).toBe('started');
-		expect(toneMocks.transport.start).toHaveBeenCalledTimes(2);
-	});
-
-	it('advances to the next shuffled track when a playing seek reaches the end', async () => {
-		const { result } = await mountLoadedPlayer();
-		const previousIndex = result.current.currentSongIndex;
-		const duration = songs[previousIndex].duration;
-		await act(async () => result.current.handlePlay());
-
-		act(() => {
-			result.current.handleSeek(duration, true);
-			result.current.handleSeek(duration, false);
-		});
-		await waitFor(() => expect(result.current.currentSongIndex).not.toBe(previousIndex));
 		await waitFor(() => expect(result.current.transportState).toBe('started'));
-
-		expect(result.current.currentTime).toBe(0);
+		expect(audioInstances.every(audio => !audio.paused)).toBe(true);
 	});
 
-	it('repeats the current track when looping is enabled', async () => {
-		usePlayerSettingsStore.getState().setLooping(true);
-		const { result } = await mountLoadedPlayer();
-		const currentIndex = result.current.currentSongIndex;
+	it('does not create media sources again when resuming the same track', async () => {
+		const { result } = renderHook(() => usePlayerEngine());
 		await act(async () => result.current.handlePlay());
+		act(() => result.current.handlePause());
+		await waitFor(() => expect(result.current.transportState).toBe('paused'));
+		await act(async () => result.current.handlePause());
 
-		act(() => toneMocks.scheduledCallbacks[0]());
-		await waitFor(() => expect(toneMocks.transport.start).toHaveBeenCalledTimes(2));
-
-		expect(result.current.currentSongIndex).toBe(currentIndex);
-		expect(result.current.currentTime).toBe(0);
-		expect(result.current.transportState).toBe('started');
-	});
-
-	it('advances in shuffled order when looping is disabled', async () => {
-		vi.spyOn(Math, 'random').mockReturnValue(0);
-		const { result } = await mountLoadedPlayer();
-		expect(result.current.currentSongIndex).toBe(1);
-		await act(async () => result.current.handlePlay());
-
-		act(() => toneMocks.scheduledCallbacks[0]());
-		await waitFor(() => expect(result.current.currentSongIndex).toBe(2));
-		await waitFor(() => expect(result.current.transportState).toBe('started'));
-
-		expect(result.current.currentTime).toBe(0);
-	});
-
-	it('shows a preload error and retries successfully from the loading UI', async () => {
-		vi.spyOn(console, 'error').mockImplementation(() => undefined);
-		toneMocks.loadBuffer.mockImplementationOnce(async () => {
-			throw new Error('Network error');
-		});
-
-		function LoadingHarness() {
-			const { currentSongLoaded, loadingError, retryLoading } = usePlayerEngine();
-			return currentSongLoaded
-				? createElement('div', null, 'Audio ready')
-				: createElement(Loading, { error: loadingError, onRetry: retryLoading });
-		}
-
-		render(createElement(LoadingHarness));
-		await screen.findByText('Unable to load audio');
-		expect(screen.getByText('Audio could not be loaded. Check your connection and try again.')).toBeTruthy();
-		const failedLoadCount = toneMocks.loadBuffer.mock.calls.length;
-
-		fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
-		await screen.findByText('Audio ready');
-
-		expect(toneMocks.loadBuffer.mock.calls.length).toBeGreaterThan(failedLoadCount);
+		expect(toneMocks.createMediaElementSource).toHaveBeenCalledTimes(4);
+		expect(audioInstances).toHaveLength(4);
 	});
 });

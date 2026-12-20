@@ -3,10 +3,9 @@ import * as Tone from 'tone';
 import WaveSurfer from 'wavesurfer.js';
 import { songs } from '../data/songs';
 import { usePlayerSettingsStore } from '../store/playerSettingsStore';
-import type { TransportState } from '../types';
+import type { NoiseColor, TransportState } from '../types';
 
 function shuffleTrackIndexes() {
-	// Shuffle indexes once so the track list stays intact while playback follows a random order.
 	const indexes = songs.map((_, index) => index);
 	for (let index = indexes.length - 1; index > 0; index--) {
 		const swapIndex = Math.floor(Math.random() * (index + 1));
@@ -15,96 +14,209 @@ function shuffleTrackIndexes() {
 	return indexes;
 }
 
+const fadeTime = 0.24;
+const syncIntervalMs = 500;
+const maxDriftSeconds = 0.08;
+
 export function usePlayerEngine() {
 	const [playOrder] = useState<number[]>(shuffleTrackIndexes);
 	const [currentSongIndex, setCurrentSongIndex] = useState(playOrder[0] ?? 0);
 	const currentSongIndexRef = useRef(currentSongIndex);
 	const [currentTime, setCurrentTime] = useState(0);
+	const currentTimeRef = useRef(0);
 	const [transportState, setTransportState] = useState<TransportState>('stopped');
-	const [loadedSongs, setLoadedSongs] = useState<boolean[]>(() => songs.map(() => false));
+	const [currentSongLoaded, setCurrentSongLoaded] = useState(true);
 	const [loadingError, setLoadingError] = useState<string | null>(null);
-	const [loadRetryCount, setLoadRetryCount] = useState(0);
-
 	const volumes = usePlayerSettingsStore(state => state.volumes);
-	const isLooping = usePlayerSettingsStore(state => state.isLooping);
 	const activeFilter = usePlayerSettingsStore(state => state.activeFilter);
 	const activeNoise = usePlayerSettingsStore(state => state.activeNoise);
 	const noiseVolume = usePlayerSettingsStore(state => state.noiseVolume);
 
-	const buffersRef = useRef<Array<Tone.ToneAudioBuffer[] | undefined>>([]);
-	const pendingBufferLoadsRef = useRef(new Map<number, Promise<Tone.ToneAudioBuffer[]>>());
-	const playersRef = useRef<Tone.Player[]>([]);
+	const audioElementsRef = useRef<HTMLAudioElement[]>([]);
+	const mediaSourcesRef = useRef<MediaElementAudioSourceNode[]>([]);
 	const fadersRef = useRef<Tone.Gain[]>([]);
 	const filterRef = useRef<Tone.Filter | null>(null);
 	const noiseRef = useRef<Tone.Noise | null>(null);
 	const noiseFaderRef = useRef<Tone.Gain | null>(null);
 	const noiseTypeSwitchTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 	const isNoiseTypeSwitching = useRef(false);
-	const wavesurferRef = useRef<WaveSurfer | null>(null);
+	const graphReadyRef = useRef(false);
+	const loadedIndexRef = useRef<number | null>(null);
 	const wasPlayingBeforeDrag = useRef(false);
-	const seekPauseTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+	const isSeekingRef = useRef(false);
+	const isBufferingRef = useRef(false);
 	const stopTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-	const fadeTime = 0.24; //0.05 previously
-	const currentSongLoaded = loadedSongs[currentSongIndex] ?? false;
+	const wavesurferRef = useRef<WaveSurfer | null>(null);
 	const currentSong = songs[currentSongIndex];
+
+	const createAudioElements = useCallback(() => {
+		if (audioElementsRef.current.length)
+			return audioElementsRef.current;
+
+		const elements = Array.from({ length: 4 }, () => {
+			const audio = new Audio();
+			audio.preload = 'none';
+			audioElementsRef.current.push(audio);
+			return audio;
+		});
+		return elements;
+	}, []);
+
+	const createAudioGraph = useCallback((elements: HTMLAudioElement[]) => {
+		if (graphReadyRef.current)
+			return;
+
+		const settings = usePlayerSettingsStore.getState();
+		const frequencyByMode = { gentle: 3000, warm: 1000, deep: 400, off: 20000 };
+		const masterFilter = new Tone.Filter({
+			type: 'lowpass',
+			frequency: frequencyByMode[settings.activeFilter],
+			rolloff: -24,
+		}).toDestination();
+		filterRef.current = masterFilter;
+		const faders: Tone.Gain[] = [];
+
+		elements.forEach((element, index) => {
+			const source = (Tone.getContext().rawContext as AudioContext).createMediaElementSource(element);
+			const gain = new Tone.Gain(Tone.dbToGain(settings.volumes[index] ?? 0)).connect(masterFilter);
+			source.connect(gain.input);
+			mediaSourcesRef.current.push(source);
+			faders.push(gain);
+		});
+		fadersRef.current = faders;
+
+		const noiseFader = new Tone.Gain(0).connect(masterFilter);
+		const noise = new Tone.Noise(settings.activeNoise === 'off' ? 'pink' : settings.activeNoise)
+			.connect(noiseFader)
+			.start();
+		noiseRef.current = noise;
+		noiseFaderRef.current = noiseFader;
+		graphReadyRef.current = true;
+	}, []);
+
+	const waitForCanPlay = useCallback((elements: HTMLAudioElement[]) => Promise.all(elements.map(element => {
+		if (element.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA)
+			return Promise.resolve();
+
+		return new Promise<void>((resolve, reject) => {
+			const cleanup = () => {
+				element.removeEventListener('canplay', onCanPlay);
+				element.removeEventListener('error', onError);
+			};
+			const onCanPlay = () => { cleanup(); resolve(); };
+			const onError = () => { cleanup(); reject(new Error(`Audio failed to load: ${element.currentSrc}`)); };
+			element.addEventListener('canplay', onCanPlay, { once: true });
+			element.addEventListener('error', onError, { once: true });
+			element.load();
+		});
+	})), []);
 
 	const setSongIndex = useCallback((index: number) => {
 		currentSongIndexRef.current = index;
 		setCurrentSongIndex(index);
+		currentTimeRef.current = 0;
+		setCurrentTime(0);
+		wavesurferRef.current?.setTime(0);
 	}, []);
+
+	const loadSong = useCallback(async (index: number, seekTime: number) => {
+		const song = songs[index];
+		const elements = createAudioElements();
+		setCurrentSongLoaded(false);
+		setLoadingError(null);
+		elements.forEach((element, stemIndex) => {
+			element.pause();
+			const source = `${import.meta.env.BASE_URL}${song.stemPaths[stemIndex]}`;
+			if (element.src !== new URL(source, window.location.href).href) {
+				element.src = source;
+				element.preload = 'auto';
+			}
+		});
+
+		try {
+			await waitForCanPlay(elements);
+			if (currentSongIndexRef.current !== index)
+				return elements;
+			createAudioGraph(elements);
+			loadedIndexRef.current = index;
+			elements.forEach(element => { element.currentTime = Math.min(seekTime, song.duration); });
+			currentTimeRef.current = Math.min(seekTime, song.duration);
+			setCurrentSongLoaded(true);
+			return elements;
+		} catch (error) {
+			console.error('Audio load failed:', error);
+			if (currentSongIndexRef.current === index) {
+				setLoadingError('Audio could not be loaded. Check your connection and try again.');
+				setCurrentSongLoaded(false);
+			}
+			throw error;
+		}
+	}, [createAudioElements, createAudioGraph, waitForCanPlay]);
 
 	const handlePlay = useCallback(async () => {
 		await Tone.start();
+		const index = currentSongIndexRef.current;
+		const song = songs[index];
+		let elements = audioElementsRef.current;
+		if (!elements.length || loadedIndexRef.current !== index) {
+			try {
+				elements = await loadSong(index, currentTimeRef.current);
+			} catch {
+				return;
+			}
+		}
 
-		const song = songs[currentSongIndexRef.current];
-		if (Tone.Transport.seconds >= song.duration - 0.05) {
-			Tone.Transport.stop();
-			Tone.Transport.seconds = 0;
+		if (currentSongIndexRef.current !== index)
+			return;
+		const time = elements[0]?.currentTime ?? currentTime;
+		if (time >= song.duration - 0.05) {
+			elements.forEach(element => { element.currentTime = 0; });
+			currentTimeRef.current = 0;
 			setCurrentTime(0);
-			wavesurferRef.current?.setTime(0);
 		}
-
-		if (Tone.Transport.state !== 'started') {
-			// Fade the master output in to avoid an abrupt start.
-			Tone.Destination.volume.value = -Infinity;
-			Tone.Transport.start();
+		elements.forEach(element => { element.currentTime = elements[0].currentTime; });
+		Tone.Destination.volume.value = -Infinity;
+		try {
+			await Promise.all(elements.map(element => element.play()));
+			setTransportState('started');
 			Tone.Destination.volume.rampTo(0, fadeTime);
-
 			const settings = usePlayerSettingsStore.getState();
-			const noiseFader = noiseFaderRef.current;
-			if (settings.activeNoise !== 'off' && noiseFader)
-				noiseFader.gain.rampTo(Tone.dbToGain(settings.noiseVolume), fadeTime);
+			if (settings.activeNoise !== 'off')
+				noiseFaderRef.current?.gain.rampTo(Tone.dbToGain(settings.noiseVolume), fadeTime);
+		} catch (error) {
+			console.error('Audio playback failed:', error);
+			setLoadingError('Audio playback could not start. Press play to try again.');
+			setTransportState('paused');
 		}
-	}, []);
+	}, [currentTime, loadSong]);
 
 	const handleStop = useCallback(() => {
-		// Let the fade finish before resetting the transport position.
 		Tone.Destination.volume.rampTo(-Infinity, fadeTime);
 		if (stopTimeoutRef.current)
 			clearTimeout(stopTimeoutRef.current);
-
 		stopTimeoutRef.current = setTimeout(() => {
-			Tone.Transport.stop();
-			Tone.Transport.seconds = 0;
-			wavesurferRef.current?.setTime(0);
+			audioElementsRef.current.forEach(element => {
+				element.pause();
+				try { element.currentTime = 0; } catch { /* The source may still be loading. */ }
+			});
+			setTransportState('stopped');
 			setCurrentTime(0);
+			currentTimeRef.current = 0;
+			wavesurferRef.current?.setTime(0);
 			stopTimeoutRef.current = null;
 		}, 50);
 	}, []);
 
 	const handleNextTrack = useCallback(() => {
-		Tone.Transport.seconds = 0;
-		setCurrentTime(0);
-		wavesurferRef.current?.setTime(0);
-
-		// Repeat this track when looping; otherwise advance through the shuffled playlist.
 		if (usePlayerSettingsStore.getState().isLooping) {
+			audioElementsRef.current.forEach(element => { element.currentTime = 0; });
+			currentTimeRef.current = 0;
+			setCurrentTime(0);
 			void handlePlay();
 			return;
 		}
 
-		const currentOrderIndex = playOrder.indexOf(currentSongIndexRef.current);
-		const nextOrderIndex = currentOrderIndex + 1;
+		const nextOrderIndex = playOrder.indexOf(currentSongIndexRef.current) + 1;
 		if (nextOrderIndex < playOrder.length) {
 			setSongIndex(playOrder[nextOrderIndex]);
 			void handlePlay();
@@ -115,325 +227,201 @@ export function usePlayerEngine() {
 	}, [handlePlay, handleStop, playOrder, setSongIndex]);
 
 	const handlePause = useCallback(() => {
-		if (Tone.Transport.state === 'started') {
+		if (transportState === 'started') {
 			Tone.Destination.volume.rampTo(-Infinity, fadeTime);
-			setTimeout(() => {
-				if (Tone.Transport.state === 'started')
-					Tone.Transport.pause();
+			window.setTimeout(() => {
+				audioElementsRef.current.forEach(element => element.pause());
+				setTransportState('paused');
 			}, 50);
-		} else if (Tone.Transport.state === 'paused') {
+		} else if (transportState === 'paused') {
 			void handlePlay();
 		}
-	}, [handlePlay]);
+	}, [handlePlay, transportState]);
 
 	const handleSeek = useCallback((time: number, isDragging: boolean) => {
-		if (Number.isNaN(time) || time < 0)
+		if (!Number.isFinite(time) || time < 0)
 			return;
-
 		const duration = songs[currentSongIndexRef.current].duration;
 		const seekTime = Math.min(time, duration);
+		const elements = audioElementsRef.current;
 
-		if (isDragging && Tone.Transport.state === 'started' && !wasPlayingBeforeDrag.current) {
-			// Pause during a live seek, then resume from the chosen position on release.
-			wasPlayingBeforeDrag.current = true;
-			Tone.Destination.volume.rampTo(-Infinity, fadeTime);
-			seekPauseTimeoutRef.current = setTimeout(() => {
-				if (Tone.Transport.state === 'started')
-					Tone.Transport.pause();
-				seekPauseTimeoutRef.current = null;
-			}, 30);
+		if (isDragging) {
+			if (!isSeekingRef.current) {
+				isSeekingRef.current = true;
+				wasPlayingBeforeDrag.current = transportState === 'started';
+				if (wasPlayingBeforeDrag.current) {
+					Tone.Destination.volume.rampTo(-Infinity, fadeTime);
+					elements.forEach(element => element.pause());
+					setTransportState('paused');
+				}
+			}
+			setCurrentTime(Math.min(seekTime, duration - 0.05));
+			wavesurferRef.current?.setTime(Math.min(seekTime, duration - 0.05));
+			return;
 		}
 
-		if (!isDragging) {
-			if (seekPauseTimeoutRef.current) {
-				clearTimeout(seekPauseTimeoutRef.current);
-				seekPauseTimeoutRef.current = null;
-			}
-
-			if (wasPlayingBeforeDrag.current) {
-				if (seekTime >= duration - 0.05) {
-					wasPlayingBeforeDrag.current = false;
-					handleNextTrack();
-					return;
-				}
-				Tone.Transport.seconds = seekTime;
-				setCurrentTime(seekTime);
-				Tone.Transport.start();
-				Tone.Destination.volume.rampTo(0, fadeTime);
-				wasPlayingBeforeDrag.current = false;
-			} else {
-				Tone.Transport.seconds = seekTime;
-				setCurrentTime(seekTime);
-			}
-		} else {
-			const dragTime = wasPlayingBeforeDrag.current
-				? Math.min(seekTime, duration - 0.05)
-				: seekTime;
-			Tone.Transport.seconds = dragTime;
-			setCurrentTime(dragTime);
+		isSeekingRef.current = false;
+		if (wasPlayingBeforeDrag.current && seekTime >= duration - 0.05) {
+			wasPlayingBeforeDrag.current = false;
+			handleNextTrack();
+			return;
 		}
-
-		const waveformTime = isDragging && wasPlayingBeforeDrag.current
-			? Math.min(seekTime, duration - 0.05)
-			: seekTime;
-		wavesurferRef.current?.setTime(waveformTime);
-	}, [handleNextTrack]);
+		const targetTime = Math.min(seekTime, duration - 0.05);
+		elements.forEach(element => { element.currentTime = targetTime; });
+		setCurrentTime(targetTime);
+		currentTimeRef.current = targetTime;
+		wavesurferRef.current?.setTime(targetTime);
+		if (wasPlayingBeforeDrag.current) {
+			wasPlayingBeforeDrag.current = false;
+			void handlePlay();
+		}
+	}, [handleNextTrack, handlePlay, transportState]);
 
 	useEffect(() => {
-		if (playOrder.length === 0)
+		if (!fadersRef.current.length)
 			return;
-
-		let isActive = true;
-
-		const getBuffers = (songIndex: number) => {
-			const cached = buffersRef.current[songIndex];
-			if (cached)
-				return Promise.resolve(cached);
-
-			const pending = pendingBufferLoadsRef.current.get(songIndex);
-			if (pending)
-				return pending;
-
-			// Reuse in-flight loads so preload and track setup cannot fetch the same stems twice.
-			const request = Promise.all(songs[songIndex].stemPaths.map(path =>
-				new Tone.ToneAudioBuffer().load(path)
-			)).then(buffers => {
-				buffersRef.current[songIndex] = buffers;
-				return buffers;
-			}).finally(() => {
-				pendingBufferLoadsRef.current.delete(songIndex);
-			});
-			pendingBufferLoadsRef.current.set(songIndex, request);
-			return request;
-		};
-
-		const preloadSongs = async () => {
-			try {
-				for (const songIndex of playOrder) {
-					await getBuffers(songIndex);
-					if (isActive) {
-						setLoadedSongs(previous => {
-							const next = [...previous];
-							next[songIndex] = true;
-							return next;
-						});
-					}
-				}
-			} catch (error) {
-				console.error('Audio preload failed:', error);
-				if (isActive)
-					setLoadingError('Audio could not be loaded. Check your connection and try again.');
-			}
-		};
-
-		void preloadSongs();
-		return () => {
-			isActive = false;
-		};
-	}, [playOrder, loadRetryCount]);
-
-	useEffect(() => {
-		if (!currentSongLoaded)
-			return;
-
-		const duration = currentSong.duration;
-		Tone.Transport.loopStart = 0;
-		Tone.Transport.loopEnd = duration;
-		const songBuffers = buffersRef.current[currentSongIndex];
-		if (!songBuffers)
-			return;
-
-		const masterFilter = new Tone.Filter({
-			type: 'lowpass',
-			frequency: 20000,
-			rolloff: -24,
-		}).toDestination();
-		filterRef.current = masterFilter;
-
-		const newPlayers: Tone.Player[] = [];
-		const newFaders: Tone.Gain[] = [];
-		const noiseFader = new Tone.Gain(0).connect(masterFilter);
-		noiseFaderRef.current = noiseFader;
-
-		currentSong.stemPaths.forEach((_, index) => {
-			// Route each synchronized stem through its own gain, then the shared filter.
-			const gainNode = new Tone.Gain(Tone.dbToGain(usePlayerSettingsStore.getState().volumes[index]));
-			gainNode.connect(masterFilter);
-			const player = new Tone.Player(songBuffers[index])
-				.connect(gainNode)
-				.sync()
-				.start(0);
-			newPlayers.push(player);
-			newFaders.push(gainNode);
-		});
-		playersRef.current = newPlayers;
-		fadersRef.current = newFaders;
-
-		const noise = new Tone.Noise('pink').connect(noiseFader);
-		noiseRef.current = noise;
-		noise.start();
-
-		const endEvent = Tone.Transport.schedule(handleNextTrack, duration);
-		return () => {
-			newPlayers.forEach(player => player.dispose());
-			newFaders.forEach(fader => fader.dispose());
-			noise.dispose();
-			noiseFader.dispose();
-			masterFilter.dispose();
-			Tone.Transport.clear(endEvent);
-			if (playersRef.current === newPlayers)
-				playersRef.current = [];
-			if (fadersRef.current === newFaders)
-				fadersRef.current = [];
-			if (filterRef.current === masterFilter)
-				filterRef.current = null;
-			if (noiseRef.current === noise)
-				noiseRef.current = null;
-			if (noiseFaderRef.current === noiseFader)
-				noiseFaderRef.current = null;
-		};
-	}, [currentSong, currentSongIndex, currentSongLoaded, handleNextTrack]);
-
-	useEffect(() => {
-		const syncState = () => setTransportState(Tone.Transport.state);
-		const handleTransportStop = () => setTransportState('stopped');
-
-		Tone.Transport.on('start', syncState);
-		Tone.Transport.on('pause', syncState);
-		Tone.Transport.on('stop', handleTransportStop);
-		return () => {
-			Tone.Transport.off('start', syncState);
-			Tone.Transport.off('pause', syncState);
-			Tone.Transport.off('stop', handleTransportStop);
-		};
-	}, []);
-
-	useEffect(() => {
-		// Track-end handling owns repetition so the same track can restart explicitly.
-		Tone.Transport.loop = false;
-		Tone.Transport.loopStart = 0;
-		Tone.Transport.loopEnd = currentSong.duration;
-	}, [currentSong.duration, isLooping]);
+		fadersRef.current.forEach((fader, index) => fader.gain.rampTo(Tone.dbToGain(volumes[index]), fadeTime));
+	}, [volumes]);
 
 	useEffect(() => {
 		const filter = filterRef.current;
 		if (!filter)
 			return;
-
-		const frequencyByMode = {
-			gentle: 3000,
-			warm: 1000,
-			deep: 400,
-			off: 20000,
-		} satisfies Record<typeof activeFilter, number>;
+		const frequencyByMode = { gentle: 3000, warm: 1000, deep: 400, off: 20000 } satisfies Record<typeof activeFilter, number>;
 		filter.frequency.rampTo(frequencyByMode[activeFilter], fadeTime);
-	}, [activeFilter, currentSongLoaded, currentSongIndex]);
-
-	useEffect(() => {
-		fadersRef.current.forEach((fader, index) => {
-			const volume = volumes[index];
-			if (volume !== undefined)
-				fader.gain.rampTo(Tone.dbToGain(volume), fadeTime);
-		});
-	}, [currentSongLoaded, currentSongIndex, volumes]);
+	}, [activeFilter]);
 
 	useEffect(() => {
 		const noise = noiseRef.current;
 		const noiseFader = noiseFaderRef.current;
 		if (!noise || !noiseFader)
 			return;
-
 		if (noiseTypeSwitchTimeoutRef.current) {
 			clearTimeout(noiseTypeSwitchTimeoutRef.current);
 			noiseTypeSwitchTimeoutRef.current = null;
 		}
-
 		if (activeNoise === 'off') {
 			isNoiseTypeSwitching.current = false;
 			noiseFader.gain.rampTo(0, fadeTime);
 			return;
 		}
-
 		if (transportState !== 'started') {
 			isNoiseTypeSwitching.current = false;
-			noise.type = activeNoise;
+			noise.type = activeNoise as NoiseColor;
 			noiseFader.gain.rampTo(0, fadeTime);
 			return;
 		}
-
-		if (noise.type === activeNoise) {
-			isNoiseTypeSwitching.current = false;
+		if (noise.type !== activeNoise) {
+			isNoiseTypeSwitching.current = true;
+			noiseFader.gain.rampTo(0, fadeTime);
+			noiseTypeSwitchTimeoutRef.current = setTimeout(() => {
+				noiseTypeSwitchTimeoutRef.current = null;
+				const settings = usePlayerSettingsStore.getState();
+				const currentNoise = noiseRef.current;
+				const currentFader = noiseFaderRef.current;
+				if (currentNoise && currentFader && settings.activeNoise !== 'off') {
+					currentNoise.type = settings.activeNoise as NoiseColor;
+					currentFader.gain.rampTo(Tone.dbToGain(settings.noiseVolume), fadeTime);
+				}
+				isNoiseTypeSwitching.current = false;
+			}, fadeTime * 1000 + 10);
 			return;
 		}
-
-		// Swap noise color only after its channel fades to silence to avoid a waveform click.
-		isNoiseTypeSwitching.current = true;
-		noiseFader.gain.rampTo(0, fadeTime);
-		noiseTypeSwitchTimeoutRef.current = setTimeout(() => {
-			noiseTypeSwitchTimeoutRef.current = null;
-			const latestSettings = usePlayerSettingsStore.getState();
-			const currentNoise = noiseRef.current;
-			const currentFader = noiseFaderRef.current;
-			if (!currentNoise || !currentFader || latestSettings.activeNoise === 'off') {
-				isNoiseTypeSwitching.current = false;
-				return;
-			}
-
-			currentNoise.type = latestSettings.activeNoise;
-			const targetGain = Tone.Transport.state === 'started'
-				? Tone.dbToGain(latestSettings.noiseVolume)
-				: 0;
-			currentFader.gain.rampTo(targetGain, fadeTime);
-			isNoiseTypeSwitching.current = false;
-		}, fadeTime * 8000 + 10); //previously, fadeTime * 1000 + 10
-
-		return () => {
-			if (noiseTypeSwitchTimeoutRef.current) {
-				clearTimeout(noiseTypeSwitchTimeoutRef.current);
-				noiseTypeSwitchTimeoutRef.current = null;
-			}
-		};
-	}, [activeNoise, currentSongLoaded, currentSongIndex, transportState]);
-
-	useEffect(() => {
-		const noiseFader = noiseFaderRef.current;
-		if (!noiseFader || isNoiseTypeSwitching.current)
-			return;
-
-		const targetGain = transportState === 'started' && activeNoise !== 'off'
-			? Tone.dbToGain(noiseVolume)
-			: 0;
-		noiseFader.gain.rampTo(targetGain, fadeTime);
-	}, [activeNoise, currentSongIndex, currentSongLoaded, noiseVolume, transportState]);
+		if (!isNoiseTypeSwitching.current)
+			noiseFader.gain.rampTo(Tone.dbToGain(noiseVolume), fadeTime);
+	}, [activeNoise, noiseVolume, transportState]);
 
 	useEffect(() => {
 		let animationFrame = 0;
-		const syncWaveform = () => {
-			// Poll the transport so the time label and waveform follow playback smoothly.
-			if (Tone.Transport.state === 'started') {
-				const transportTime = Tone.Transport.seconds;
-				setCurrentTime(transportTime);
-				if (!wasPlayingBeforeDrag.current)
-					wavesurferRef.current?.setTime(transportTime);
+		let lastSync = 0;
+		const sync = (now: number) => {
+			const elements = audioElementsRef.current;
+			const master = elements[0];
+			if (master && !isSeekingRef.current && transportState === 'started') {
+				setCurrentTime(master.currentTime);
+				currentTimeRef.current = master.currentTime;
+				wavesurferRef.current?.setTime(master.currentTime);
+				if (now - lastSync >= syncIntervalMs) {
+					lastSync = now;
+					elements.slice(1).forEach(element => {
+						if (Math.abs(element.currentTime - master.currentTime) > maxDriftSeconds)
+							element.currentTime = master.currentTime;
+					});
+				}
 			}
-			animationFrame = requestAnimationFrame(syncWaveform);
+			animationFrame = requestAnimationFrame(sync);
 		};
-
-		animationFrame = requestAnimationFrame(syncWaveform);
+		animationFrame = requestAnimationFrame(sync);
 		return () => cancelAnimationFrame(animationFrame);
-	}, []);
+	}, [transportState]);
+
+	useEffect(() => {
+		const elements = audioElementsRef.current;
+		if (!elements.length)
+			return;
+		const onWaiting = () => {
+			if (transportState !== 'started' || isBufferingRef.current || isSeekingRef.current)
+				return;
+			isBufferingRef.current = true;
+			Tone.Destination.volume.rampTo(-Infinity, fadeTime);
+			elements.forEach(element => element.pause());
+			setTransportState('paused');
+		};
+		const onCanPlay = () => {
+			if (!isBufferingRef.current || !elements.every(element => element.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA))
+				return;
+			isBufferingRef.current = false;
+			const position = elements[0].currentTime;
+			elements.forEach(element => { element.currentTime = position; });
+			void Promise.all(elements.map(element => element.play())).then(() => {
+				setTransportState('started');
+				Tone.Destination.volume.rampTo(0, fadeTime);
+			}).catch(error => {
+				console.error('Audio playback could not resume after buffering:', error);
+			});
+		};
+		const onEnded = () => {
+			if (elements[0]?.ended)
+				handleNextTrack();
+		};
+		elements.forEach(element => {
+			element.addEventListener('waiting', onWaiting);
+			element.addEventListener('stalled', onWaiting);
+			element.addEventListener('canplay', onCanPlay);
+		});
+		elements[0].addEventListener('ended', onEnded);
+		return () => {
+			elements.forEach(element => {
+				element.removeEventListener('waiting', onWaiting);
+				element.removeEventListener('stalled', onWaiting);
+				element.removeEventListener('canplay', onCanPlay);
+			});
+			elements[0]?.removeEventListener('ended', onEnded);
+		};
+	}, [currentSongLoaded, handleNextTrack, transportState]);
 
 	useEffect(() => () => {
-		if (seekPauseTimeoutRef.current)
-			clearTimeout(seekPauseTimeoutRef.current);
 		if (stopTimeoutRef.current)
 			clearTimeout(stopTimeoutRef.current);
+		if (noiseTypeSwitchTimeoutRef.current)
+			clearTimeout(noiseTypeSwitchTimeoutRef.current);
+		audioElementsRef.current.forEach(element => {
+			element.pause();
+			element.removeAttribute('src');
+			element.load();
+		});
+		fadersRef.current.forEach(fader => fader.dispose());
+		filterRef.current?.dispose();
+		noiseRef.current?.dispose();
+		noiseFaderRef.current?.dispose();
+		mediaSourcesRef.current = [];
 	}, []);
 
 	const retryLoading = useCallback(() => {
 		setLoadingError(null);
-		setLoadRetryCount(count => count + 1);
-	}, []);
+		loadedIndexRef.current = null;
+		void handlePlay();
+	}, [handlePlay]);
 
 	return {
 		currentSong,
