@@ -14,15 +14,15 @@ function App() {
 		if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 			return;
 
-		let lastScrollY = window.scrollY;
-		let scrollDirection: 'up' | 'down' | null = null;
-		const trackScrollDirection = () => {
-			const currentScrollY = window.scrollY;
-			if (currentScrollY !== lastScrollY)
-				scrollDirection = currentScrollY < lastScrollY ? 'up' : 'down';
-			lastScrollY = currentScrollY;
-		};
-		window.addEventListener('scroll', trackScrollDirection, { passive: true });
+		// let lastScrollY = window.scrollY;
+		// let scrollDirection: 'up' | 'down' | null = null;
+		// const trackScrollDirection = () => {
+			// const currentScrollY = window.scrollY;
+			// if (currentScrollY !== lastScrollY)
+				// scrollDirection = currentScrollY < lastScrollY ? 'up' : 'down';
+			// lastScrollY = currentScrollY;
+		// };
+		// window.addEventListener('scroll', trackScrollDirection, { passive: true });
 
 		const observer = new IntersectionObserver(entries => {
 			entries.forEach(entry => {
@@ -59,7 +59,7 @@ function App() {
 
 		return () => {
 			observer.disconnect();
-			window.removeEventListener('scroll', trackScrollDirection);
+			// window.removeEventListener('scroll', trackScrollDirection);
 		};
 	}, []);
 
