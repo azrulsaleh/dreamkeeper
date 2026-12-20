@@ -14,7 +14,10 @@ export const Contact = () => {
 				headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
 				body: JSON.stringify(Object.fromEntries(data)),
 			});
-			if (!response.ok) throw new Error('Submission failed');
+			const result = await response.json() as { success?: boolean | string };
+			const serviceAcceptedSubmission = result.success === true || result.success === 'true';
+			if (!response.ok || !serviceAcceptedSubmission)
+				throw new Error('Submission failed');
 			setStatus('Thanks! Your message has been sent.');
 			form.reset();
 		} catch {
