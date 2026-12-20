@@ -38,11 +38,13 @@ export function usePlayerEngine() {
 	const filterRef = useRef<Tone.Filter | null>(null);
 	const noiseRef = useRef<Tone.Noise | null>(null);
 	const noiseFaderRef = useRef<Tone.Gain | null>(null);
+	const noiseTypeSwitchTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+	const isNoiseTypeSwitching = useRef(false);
 	const wavesurferRef = useRef<WaveSurfer | null>(null);
 	const wasPlayingBeforeDrag = useRef(false);
 	const seekPauseTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 	const stopTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-	const fadeTime = 0.05;
+	const fadeTime = 0.24; //0.05 previously
 	const currentSongLoaded = loadedSongs[currentSongIndex] ?? false;
 	const currentSong = songs[currentSongIndex];
 
@@ -337,14 +339,65 @@ export function usePlayerEngine() {
 
 	useEffect(() => {
 		const noise = noiseRef.current;
-		if (!noise || activeNoise === 'off')
+		const noiseFader = noiseFaderRef.current;
+		if (!noise || !noiseFader)
 			return;
-		noise.type = activeNoise;
-	}, [activeNoise, currentSongLoaded, currentSongIndex]);
+
+		if (noiseTypeSwitchTimeoutRef.current) {
+			clearTimeout(noiseTypeSwitchTimeoutRef.current);
+			noiseTypeSwitchTimeoutRef.current = null;
+		}
+
+		if (activeNoise === 'off') {
+			isNoiseTypeSwitching.current = false;
+			noiseFader.gain.rampTo(0, fadeTime);
+			return;
+		}
+
+		if (transportState !== 'started') {
+			isNoiseTypeSwitching.current = false;
+			noise.type = activeNoise;
+			noiseFader.gain.rampTo(0, fadeTime);
+			return;
+		}
+
+		if (noise.type === activeNoise) {
+			isNoiseTypeSwitching.current = false;
+			return;
+		}
+
+		// Swap noise color only after its channel fades to silence to avoid a waveform click.
+		isNoiseTypeSwitching.current = true;
+		noiseFader.gain.rampTo(0, fadeTime);
+		noiseTypeSwitchTimeoutRef.current = setTimeout(() => {
+			noiseTypeSwitchTimeoutRef.current = null;
+			const latestSettings = usePlayerSettingsStore.getState();
+			const currentNoise = noiseRef.current;
+			const currentFader = noiseFaderRef.current;
+			if (!currentNoise || !currentFader || latestSettings.activeNoise === 'off') {
+				isNoiseTypeSwitching.current = false;
+				return;
+			}
+
+			currentNoise.type = latestSettings.activeNoise;
+			const targetGain = Tone.Transport.state === 'started'
+				? Tone.dbToGain(latestSettings.noiseVolume)
+				: 0;
+			currentFader.gain.rampTo(targetGain, fadeTime);
+			isNoiseTypeSwitching.current = false;
+		}, fadeTime * 8000 + 10); //previously, fadeTime * 1000 + 10
+
+		return () => {
+			if (noiseTypeSwitchTimeoutRef.current) {
+				clearTimeout(noiseTypeSwitchTimeoutRef.current);
+				noiseTypeSwitchTimeoutRef.current = null;
+			}
+		};
+	}, [activeNoise, currentSongLoaded, currentSongIndex, transportState]);
 
 	useEffect(() => {
 		const noiseFader = noiseFaderRef.current;
-		if (!noiseFader)
+		if (!noiseFader || isNoiseTypeSwitching.current)
 			return;
 
 		const targetGain = transportState === 'started' && activeNoise !== 'off'
