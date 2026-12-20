@@ -72,7 +72,7 @@ export function Volume_Noise() {
 	const noiseVolume = usePlayerSettingsStore(state => state.noiseVolume);
 	const setNoiseVolume = usePlayerSettingsStore(state => state.setNoiseVolume);
 	const min = -60;
-	const max = 6;
+	const max = -20;
 	const percentage = ((noiseVolume - min) / (max - min)) * 100;
 	// Noise uses the same decibel range as the music stems.
 	return (
@@ -88,7 +88,7 @@ export function Volume_Noise() {
 						value={noiseVolume}
 						aria-label="Noise volume"
 						aria-valuetext={`${noiseVolume} dB`}
-						onDoubleClick={() => setNoiseVolume(-32)}
+						onDoubleClick={() => setNoiseVolume(-24)}
 						onChange={(e) => setNoiseVolume(parseFloat(e.target.value))}
 						className="_slider-v-secondary"
 						style={{ '--value': `${percentage}%` } as CSSProperties}

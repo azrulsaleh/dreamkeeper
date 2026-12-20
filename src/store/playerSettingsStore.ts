@@ -23,7 +23,7 @@ const BLEND_PRESETS: Array<{
 	{ volumes: [-15, -5, -10, 0], activeFilter: 'warm', noiseVolume: -35, activeNoise: 'pink' },
 	{ volumes: [-5, 0, -15, -10], activeFilter: 'deep', noiseVolume: -45, activeNoise: 'white' },
 	{ volumes: [-10, -15, 0, -5], activeFilter: 'gentle', noiseVolume: -35, activeNoise: 'brown' },
-	{ volumes: [0, 0, 0, 0], activeFilter: 'off', noiseVolume: 0, activeNoise: 'off' },
+	{ volumes: [0, 0, 0, 0], activeFilter: 'off', noiseVolume: -24, activeNoise: 'off' },
 ];
 
 interface PersistedPlayerSettings {
@@ -56,6 +56,9 @@ const DEFAULT_SETTINGS: PersistedPlayerSettings = {
 const clampDecibels = (value: number) => Number.isFinite(value)
 	? Math.max(-60, Math.min(6, value))
 	: 0;
+const clampNoiseDecibels = (value: number) => Number.isFinite(value)
+	? Math.max(-60, Math.min(-20, value))
+	: -60;
 
 function normalizeSettings(value: unknown): PersistedPlayerSettings {
 	// Validate saved browser data before it enters the store; older or malformed values may be incomplete.
@@ -81,7 +84,7 @@ function normalizeSettings(value: unknown): PersistedPlayerSettings {
 			? saved.activeNoise as NoiseMode
 			: DEFAULT_SETTINGS.activeNoise,
 		noiseVolume: typeof saved.noiseVolume === 'number' && Number.isFinite(saved.noiseVolume)
-			? clampDecibels(saved.noiseVolume)
+			? clampNoiseDecibels(saved.noiseVolume)
 			: DEFAULT_SETTINGS.noiseVolume,
 	};
 }
@@ -106,7 +109,7 @@ export const usePlayerSettingsStore = create<PlayerSettingsStore>()(
 			setActiveNoise: activeNoise => set({ activeNoise }),
 			setNoiseVolume: noiseVolume => {
 				cancelPresetAnimation();
-				set({ noiseVolume: clampDecibels(noiseVolume) });
+				set({ noiseVolume: clampNoiseDecibels(noiseVolume) });
 			},
 			applyBlendPreset: blendIndex => {
 				cancelPresetAnimation();

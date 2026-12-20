@@ -59,7 +59,7 @@ describe('player settings store', () => {
 		setNoiseVolume(20);
 
 		expect(usePlayerSettingsStore.getState().volumes).toEqual([-60, 6, 0, 0]);
-		expect(usePlayerSettingsStore.getState().noiseVolume).toBe(6);
+		expect(usePlayerSettingsStore.getState().noiseVolume).toBe(-20);
 	});
 
 	it('updates loop, filter, and noise selections', () => {
@@ -114,7 +114,7 @@ describe('player settings store', () => {
 		applyBlendPreset(4);
 		expect(usePlayerSettingsStore.getState()).toMatchObject({
 			volumes: [0, 0, 0, 0],
-			noiseVolume: 0,
+			noiseVolume: -20,
 			activeFilter: 'off',
 			activeNoise: 'off',
 		});
