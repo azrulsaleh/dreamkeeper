@@ -346,6 +346,7 @@ export function usePlayerEngine() {
 	useEffect(() => {
 		let animationFrame = 0;
 		let lastSync = 0;
+		const correctStemDrift = !window.matchMedia?.('(pointer: coarse)').matches;
 		const sync = (now: number) => {
 			const elements = audioElementsRef.current;
 			const master = elements[0];
@@ -353,7 +354,7 @@ export function usePlayerEngine() {
 				setCurrentTime(master.currentTime);
 				currentTimeRef.current = master.currentTime;
 				wavesurferRef.current?.setTime(master.currentTime);
-				if (now - lastSync >= syncIntervalMs) {
+				if (correctStemDrift && now - lastSync >= syncIntervalMs) {
 					lastSync = now;
 					elements.slice(1).forEach(element => {
 						if (Math.abs(element.currentTime - master.currentTime) > maxDriftSeconds)
