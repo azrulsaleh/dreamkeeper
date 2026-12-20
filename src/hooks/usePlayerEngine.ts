@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import * as Tone from 'tone';
+import type * as ToneModule from 'tone';
 import WaveSurfer from 'wavesurfer.js';
 import { songs } from '../data/songs';
 import { usePlayerSettingsStore } from '../store/playerSettingsStore';
@@ -33,11 +33,12 @@ export function usePlayerEngine() {
 	const noiseVolume = usePlayerSettingsStore(state => state.noiseVolume);
 
 	const audioElementsRef = useRef<HTMLAudioElement[]>([]);
+	const toneRef = useRef<typeof ToneModule | null>(null);
 	const mediaSourcesRef = useRef<MediaElementAudioSourceNode[]>([]);
-	const fadersRef = useRef<Tone.Gain[]>([]);
-	const filterRef = useRef<Tone.Filter | null>(null);
-	const noiseRef = useRef<Tone.Noise | null>(null);
-	const noiseFaderRef = useRef<Tone.Gain | null>(null);
+	const fadersRef = useRef<ToneModule.Gain[]>([]);
+	const filterRef = useRef<ToneModule.Filter | null>(null);
+	const noiseRef = useRef<ToneModule.Noise | null>(null);
+	const noiseFaderRef = useRef<ToneModule.Gain | null>(null);
 	const noiseTypeSwitchTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 	const isNoiseTypeSwitching = useRef(false);
 	const graphReadyRef = useRef(false);
@@ -62,7 +63,7 @@ export function usePlayerEngine() {
 		return elements;
 	}, []);
 
-	const createAudioGraph = useCallback((elements: HTMLAudioElement[]) => {
+	const createAudioGraph = useCallback((elements: HTMLAudioElement[], Tone: typeof ToneModule) => {
 		if (graphReadyRef.current)
 			return;
 
@@ -74,7 +75,7 @@ export function usePlayerEngine() {
 			rolloff: -24,
 		}).toDestination();
 		filterRef.current = masterFilter;
-		const faders: Tone.Gain[] = [];
+		const faders: ToneModule.Gain[] = [];
 
 		elements.forEach((element, index) => {
 			const source = (Tone.getContext().rawContext as AudioContext).createMediaElementSource(element);
@@ -119,7 +120,7 @@ export function usePlayerEngine() {
 		wavesurferRef.current?.setTime(0);
 	}, []);
 
-	const loadSong = useCallback(async (index: number, seekTime: number) => {
+	const loadSong = useCallback(async (index: number, seekTime: number, Tone: typeof ToneModule) => {
 		const song = songs[index];
 		const elements = createAudioElements();
 		setCurrentSongLoaded(false);
@@ -137,7 +138,7 @@ export function usePlayerEngine() {
 			await waitForCanPlay(elements);
 			if (currentSongIndexRef.current !== index)
 				return elements;
-			createAudioGraph(elements);
+			createAudioGraph(elements, Tone);
 			loadedIndexRef.current = index;
 			elements.forEach(element => { element.currentTime = Math.min(seekTime, song.duration); });
 			currentTimeRef.current = Math.min(seekTime, song.duration);
@@ -154,13 +155,15 @@ export function usePlayerEngine() {
 	}, [createAudioElements, createAudioGraph, waitForCanPlay]);
 
 	const handlePlay = useCallback(async () => {
+		const Tone = toneRef.current ?? await import('tone');
+		toneRef.current = Tone;
 		await Tone.start();
 		const index = currentSongIndexRef.current;
 		const song = songs[index];
 		let elements = audioElementsRef.current;
 		if (!elements.length || loadedIndexRef.current !== index) {
 			try {
-				elements = await loadSong(index, currentTimeRef.current);
+				elements = await loadSong(index, currentTimeRef.current, Tone);
 			} catch {
 				return;
 			}
@@ -191,7 +194,7 @@ export function usePlayerEngine() {
 	}, [currentTime, loadSong]);
 
 	const handleStop = useCallback(() => {
-		Tone.Destination.volume.rampTo(-Infinity, fadeTime);
+		toneRef.current?.Destination.volume.rampTo(-Infinity, fadeTime);
 		if (stopTimeoutRef.current)
 			clearTimeout(stopTimeoutRef.current);
 		stopTimeoutRef.current = setTimeout(() => {
@@ -228,7 +231,7 @@ export function usePlayerEngine() {
 
 	const handlePause = useCallback(() => {
 		if (transportState === 'started') {
-			Tone.Destination.volume.rampTo(-Infinity, fadeTime);
+			toneRef.current?.Destination.volume.rampTo(-Infinity, fadeTime);
 			window.setTimeout(() => {
 				audioElementsRef.current.forEach(element => element.pause());
 				setTransportState('paused');
@@ -250,7 +253,7 @@ export function usePlayerEngine() {
 				isSeekingRef.current = true;
 				wasPlayingBeforeDrag.current = transportState === 'started';
 				if (wasPlayingBeforeDrag.current) {
-					Tone.Destination.volume.rampTo(-Infinity, fadeTime);
+					toneRef.current?.Destination.volume.rampTo(-Infinity, fadeTime);
 					elements.forEach(element => element.pause());
 					setTransportState('paused');
 				}
@@ -278,12 +281,18 @@ export function usePlayerEngine() {
 	}, [handleNextTrack, handlePlay, transportState]);
 
 	useEffect(() => {
+		const Tone = toneRef.current;
+		if (!Tone)
+			return;
 		if (!fadersRef.current.length)
 			return;
 		fadersRef.current.forEach((fader, index) => fader.gain.rampTo(Tone.dbToGain(volumes[index]), fadeTime));
 	}, [volumes]);
 
 	useEffect(() => {
+		const Tone = toneRef.current;
+		if (!Tone)
+			return;
 		const filter = filterRef.current;
 		if (!filter)
 			return;
@@ -292,6 +301,9 @@ export function usePlayerEngine() {
 	}, [activeFilter]);
 
 	useEffect(() => {
+		const Tone = toneRef.current;
+		if (!Tone)
+			return;
 		const noise = noiseRef.current;
 		const noiseFader = noiseFaderRef.current;
 		if (!noise || !noiseFader)
@@ -363,7 +375,7 @@ export function usePlayerEngine() {
 			if (transportState !== 'started' || isBufferingRef.current || isSeekingRef.current)
 				return;
 			isBufferingRef.current = true;
-			Tone.Destination.volume.rampTo(-Infinity, fadeTime);
+			toneRef.current?.Destination.volume.rampTo(-Infinity, fadeTime);
 			elements.forEach(element => element.pause());
 			setTransportState('paused');
 		};
@@ -375,7 +387,7 @@ export function usePlayerEngine() {
 			elements.forEach(element => { element.currentTime = position; });
 			void Promise.all(elements.map(element => element.play())).then(() => {
 				setTransportState('started');
-				Tone.Destination.volume.rampTo(0, fadeTime);
+				toneRef.current?.Destination.volume.rampTo(0, fadeTime);
 			}).catch(error => {
 				console.error('Audio playback could not resume after buffering:', error);
 			});
