@@ -107,6 +107,34 @@
 	object-fit: contain;
 }
 
+.australia {
+	display: flex;
+	height: clamp(50px,10vw,100px);
+	width: auto;
+	margin-top: 1rem;
+	justify-content: end;
+}
+
+.australia div {
+	position: relative;
+	margin-inline: 1rem;
+}
+.australia div::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0;
+	height: 100%;
+	width: 1px;
+	background: linear-gradient(
+		to bottom,
+		transparent,
+		var(--color-main-light) 25%,
+		var(--color-main-light) 75%,
+		transparent
+	);
+}
+
 @media (max-width: 799px) {
 	.credits .info {
 		flex-direction: column;

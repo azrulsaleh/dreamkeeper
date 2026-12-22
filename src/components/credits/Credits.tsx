@@ -39,7 +39,8 @@ export const Credits = () => {
 						<h3 data-reveal>Meet the creators behind Dreamkeeper</h3>
 						<p data-reveal>We're composers, musicians, artists and dreamers, creating gentle sound worlds to help little ones rest and recharge.</p>
 					</div>
-					<img data-reveal
+					<img
+						data-reveal
 						src={`pictures/07.Credits/credits.webp`}
 						alt="Dreamkeeper creators Adam Burgess, Anita Quayle and Bronwyn Rose"
 					/>
@@ -60,10 +61,20 @@ export const Credits = () => {
 							</li>
 						)}
 					</ul>
-					<img data-reveal
-						src={`pictures/08.CreativeAustraliaAcknowledgement/creativeaustralia.webp`}
-						alt="Australian Government and Creative Australia"
-					/>
+					<div className="australia">
+						<img
+							data-reveal
+							src={`pictures/08.CreativeAustraliaAcknowledgement/Australian Government.webp`}
+							alt="Australian Government and Creative Australia"
+						/>
+						<div />
+						<img
+							data-reveal
+							src={`pictures/08.CreativeAustraliaAcknowledgement/Creative Australia.webp`}
+							alt="Australian Government and Creative Australia"
+						/>
+
+					</div>
 				</div>
 			</div>
 			<Overlay />
