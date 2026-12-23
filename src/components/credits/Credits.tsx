@@ -61,19 +61,21 @@ export const Credits = () => {
 							</li>
 						)}
 					</ul>
-					<div className="australia">
-						<img
-							data-reveal
-							src={`pictures/08.CreativeAustraliaAcknowledgement/Australian Government.webp`}
-							alt="Australian Government and Creative Australia"
-						/>
-						<div />
-						<img
-							data-reveal
-							src={`pictures/08.CreativeAustraliaAcknowledgement/Creative Australia.webp`}
-							alt="Australian Government and Creative Australia"
-						/>
-
+					<div className="government">
+						<p data-reveal>
+							This project has been assisted by the Australian Government through Creative Australia, its principal arts investment and advisory body
+						</p>
+						<picture>
+							<source
+								src={`pictures/Creative_Australia_Govt/Creative_Australia_Govt.webp`}
+								type="image/webp"
+							/>
+							<img
+								data-reveal
+								src={`pictures/Creative_Australia_Govt/Creative_Australia_Govt.png`}
+								alt="Australian Government and Creative Australia"
+							/>
+						</picture>
 					</div>
 				</div>
 			</div>

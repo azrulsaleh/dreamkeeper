@@ -1,14 +1,15 @@
-import { Placeholder } from "../../svg/site/Placeholder";
-
 export const Landing = () => {
 	return (
 		<section id="about" className="landing content-area">
 			<div className="lead">
-				<img
-					src={`pictures/Moon_PNG.webp`}
-					alt="Moon artwork"
-					className="moon"
-				/>
+				<picture>
+					<source srcSet="pictures/Moon/Moon.webp" />
+					<img
+						src="pictures/Moon/Moon.png"
+						alt="Moon artwork"
+						className="moon"
+					/>
+				</picture>
 				<h1>
 					<span className="nowrap">Gentle music for</span>
 					&#32;
@@ -24,11 +25,17 @@ export const Landing = () => {
 				</a>
 			</div>
 			<div className='research'>
-				<Placeholder/>
+				<picture>
+					<source srcSet="pictures/AustraliaIcon/AustraliaIcon.webp" />
+					<img
+						src="pictures/AustraliaIcon/AustraliaIcon.png"
+						alt="Australia outline"
+					/>
+				</picture>
 				<p>Developed in consultation with<br/> sleep researchers in Australia</p>
 			</div>
 			<img
-				src={`pictures/01.HeroBanner_AlbumArtwork/herobanner.webp`}
+				src={`pictures/AlbumArtwork/herobanner.webp`}
 				alt="Dreamkeeper album artwork"
 				className="art"
 			/>

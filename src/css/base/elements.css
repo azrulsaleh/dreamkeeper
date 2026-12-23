@@ -23,7 +23,11 @@ body::before {
 	inset: -5%;
 	z-index: -1;
 
-	background-image: url('/pictures/z_backgroundtest.webp');
+	background-image: url('/pictures/z_backgroundtest/z_backgroundtest.png');
+	background-image: image-set(
+        url('/pictures/z_backgroundtest/z_backgroundtest.webp') type('image/webp'),
+        url('/pictures/z_backgroundtest/z_backgroundtest.png') type('image/png')
+    );
 	background-size: cover;
 	background-attachment: fixed;
 	background-position: center;

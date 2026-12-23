@@ -11,7 +11,7 @@ export const Stream = () => {
 	return (
 		<section className="content-area">
 			<div data-reveal-group className="panel stream">
-				<img data-reveal className="album-cover" src={`pictures/01.HeroBanner_AlbumArtwork/herobanner.webp`} alt="Dreamkeeper album cover"/>
+				<img data-reveal className="album-cover" src={`pictures/AlbumArtwork/herobanner.webp`} alt="Dreamkeeper album cover"/>
 				<h2 data-reveal>Stream <span style={{color:"var(--color-main)"}}>Dreamkeeper: The Album</span></h2>
 				<div className="stream-grid">
 					{streaming.map(({ image, name, href }) =>

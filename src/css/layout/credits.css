@@ -107,19 +107,31 @@
 	object-fit: contain;
 }
 
-.australia {
+.government {
 	display: flex;
-	height: clamp(50px,10vw,100px);
+	flex-direction: row;
 	width: auto;
 	margin-top: 1rem;
 	justify-content: end;
+	gap: 2rem;
+}
+.government p {
+	font-size: 0.875rem;
+	text-align: center;
+	align-content: center;
+	line-height: 1.6;
+}
+.government picture {
+	align-content: center;
+	max-width: 300px;
+	margin: auto;
 }
 
-.australia div {
+.government div {
 	position: relative;
 	margin-inline: 1rem;
 }
-.australia div::before {
+.government div::before {
 	content: "";
 	position: absolute;
 	left: 0;
@@ -141,6 +153,9 @@
 	}
 	.credits .info>img {
 		width: 500px;
+	}
+	.government {
+		flex-direction: column;
 	}
 }
 @media (min-width: 550px) and (max-width: 799px) {

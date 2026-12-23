@@ -1,6 +1,6 @@
 .landing {
 	display: grid;
-	grid-template-columns: 1fr 40%;
+	grid-template-columns: 3fr 2fr;
 	grid-template-rows: auto;
 	grid-template-areas:
 		"landing-lead landing-art"
@@ -8,6 +8,7 @@
 		"landing-actions landing-art"
 		"landing-research landing-art";
 	gap: 1rem;
+	column-gap: 4rem;
 }
 
 .landing .lead {
@@ -41,6 +42,7 @@
 .landing h1 {
 	font-size: clamp(2rem,4vw,2.5rem);
 	width: 100%;
+	letter-spacing: 0.25rem;
 }
 
 .landing .nowrap {
@@ -50,14 +52,15 @@
 .landing .sublead {
 	font-size: clamp(1rem,3vw,1.25rem);
 	grid-area: landing-sublead;
+	text-align: justify;
 }
 
 .landing .actions {
 	grid-area: landing-actions;
 	display: flex;
-	justify-content: start;
+	justify-content: center;
 	flex-wrap: wrap;
-	gap: 1rem;
+	gap: 0.75rem;
 }
 
 .landing .actions a {
@@ -82,13 +85,14 @@
 	grid-area: landing-research;
 	display: flex;
 	align-items: center;
-	justify-content: start;
+	/* justify-content: start; */
+	justify-content: center;
 	gap: 1rem;
 	font-size: 0.75rem;
 }
 
-.landing .research svg {
-	width: fit-content;
+.landing .research img {
+	height: 50px;
 }
 
 .landing .art {
@@ -108,6 +112,7 @@
 			"landing-sublead"
 			"landing-actions"
 			"landing-research";
+		gap: 1.5rem;
 	}
 
 	.landing .lead {
