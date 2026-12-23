@@ -26,11 +26,18 @@ export const Instructions = () => {
 					)}
 				</div>
 			</div>
-			<img data-reveal
-				src={`pictures/05.MoreControl/AnimalsWithBook.webp`}
-				alt="Illustrated bedtime storybook"
-				className="instructions-art"
-			/>
+			<picture>
+				<source
+					srcSet="pictures/Animals_AsleepBook/Animals_AsleepBook.webp"
+					type="image/webp"
+				/>
+				<img
+					src="pictures/Animals_AsleepBook/Animals_AsleepBook.png"
+					alt="Illustrated bedtime storybook"
+					data-reveal
+					className="instructions-art"
+				/>
+			</picture>
 		</section>
 	);
 }

@@ -21,7 +21,16 @@ export const Nav = () => {
 			<div className="nav-area content-area">
 				<div className='control'>
 					<a href="#home" onClick={closeMenu} className="brand">
-						<Placeholder />
+						<picture>
+							<source
+								srcSet='pictures/MoonUI_White/MoonUI_White.webp'
+								type='image/webp'
+							/>
+							<img
+								src='pictures/MoonUI_White/MoonUI_White.webp'
+								alt='Brand Logo'
+							/>
+						</picture>
 						<span className='text-lg'>Dreamkeeper</span>
 					</a>
 					<button
