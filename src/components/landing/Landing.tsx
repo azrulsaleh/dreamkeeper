@@ -3,7 +3,10 @@ export const Landing = () => {
 		<section id="about" className="landing content-area">
 			<div className="lead">
 				<picture>
-					<source srcSet="pictures/Moon/Moon.webp" />
+					<source
+						srcSet="pictures/Moon/Moon.webp"
+						type="image/webp"
+					/>
 					<img
 						src="pictures/Moon/Moon.png"
 						alt="Moon artwork"
@@ -26,7 +29,10 @@ export const Landing = () => {
 			</div>
 			<div className='research'>
 				<picture>
-					<source srcSet="pictures/AustraliaIcon/AustraliaIcon.webp" />
+					<source
+						srcSet="pictures/AustraliaIcon/AustraliaIcon.webp"
+						type="image/webp"
+					/>
 					<img
 						src="pictures/AustraliaIcon/AustraliaIcon.png"
 						alt="Australia outline"
@@ -34,11 +40,50 @@ export const Landing = () => {
 				</picture>
 				<p>Developed in consultation with<br/> sleep researchers in Australia</p>
 			</div>
-			<img
-				src={`pictures/AlbumArtwork/herobanner.webp`}
-				alt="Dreamkeeper album artwork"
-				className="art"
-			/>
+			<div className="art">
+				<picture>
+					<source
+						srcSet="pictures/AlbumArtwork/AlbumBacking.webp"
+						type="image/webp"
+					/>
+					<img
+						src="pictures/AlbumArtwork/AlbumBacking.png"
+						alt="Dreamkeeper album artwork"
+					/>
+				</picture>
+				<div className="sparkles-scroll">
+					<picture>
+						<source
+							srcSet="pictures/AlbumArtwork/AlbumSparkles.webp"
+							type="image/webp"
+						/>
+						<img
+							src="pictures/AlbumArtwork/AlbumSparkles.png"
+							alt="Dreamkeeper album sparkles"
+						/>
+					</picture>
+					<picture>
+						<source
+							srcSet="pictures/AlbumArtwork/AlbumSparkles.webp"
+							type="image/webp"
+						/>
+						<img
+							src="pictures/AlbumArtwork/AlbumSparkles.png"
+							alt=""
+						/>
+					</picture>
+				</div>
+				<picture>
+					<source
+						srcSet="pictures/AlbumArtwork/AlbumText.webp"
+						type="image/webp"
+					/>
+					<img
+						src="pictures/AlbumArtwork/AlbumText.png"
+						alt="Dreamkeeper album text"
+					/>
+				</picture>
+			</div>
 		</section>
 	);
 }

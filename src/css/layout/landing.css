@@ -85,7 +85,6 @@
 	grid-area: landing-research;
 	display: flex;
 	align-items: center;
-	/* justify-content: start; */
 	justify-content: center;
 	gap: 1rem;
 	font-size: 0.75rem;
@@ -95,12 +94,126 @@
 	height: 50px;
 }
 
-.landing .art {
+/* .landing .art {
+	grid-area: landing-art;
+	border: 8px solid var(--color-main-light);
+	border-radius: 1rem;
+	position: relative;
+	overflow: hidden;
+}
+.landing .art img {
 	height: auto;
 	width: 100%;
 	object-fit: cover;
-	grid-area: landing-art;
-	align-self: self-start;
+	align-self: block;
+}
+.landing .art picture:nth-child(2),
+.landing .art picture:nth-child(3) {
+	position: absolute;
+	top: 0;
+	left: 0;
+}
+.landing .art picture:nth-child(2) {
+	animation: sparkles-glow 1s ease-in-out infinite alternate;
+}
+@keyframes sparkles-glow {
+	from {
+		opacity: 0.5;
+	}
+	to {
+		opacity: 1.0;
+	}
+}
+.landing .art picture:nth-child(3) {
+	animation: text-glow 4s ease-in-out infinite alternate;
+}
+@keyframes text-glow {
+	from {
+		filter: blur(2px);
+	}
+	to {
+		filter: blur(0);
+	}
+} */
+ .landing .art {
+    grid-area: landing-art;
+    border: 8px solid var(--color-main-light);
+    border-radius: 1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.landing .art img {
+    height: auto;
+    width: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Sparkles scrolling container */
+.landing .art .sparkles-scroll {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+	filter: drop-shadow(0 0 10px rgba(255, 255, 100, 1.0));
+}
+
+.landing .art .sparkles-scroll picture {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    animation: sparkles-scroll 32s linear infinite,
+               sparkles-glow 1s ease-in-out infinite alternate;
+}
+
+.landing .art .sparkles-scroll picture:nth-child(2) {
+    top: -100%;
+}
+
+@keyframes sparkles-scroll {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(100%);
+    }
+}
+
+@keyframes sparkles-glow {
+    from {
+        opacity: 0.6;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Album text */
+.landing .art > picture:last-child {
+    position: absolute;
+    top: 0;
+    left: 0;
+    animation: text-glow 16s ease-in-out infinite alternate;
+}
+
+@keyframes text-glow {
+    0% {
+        filter: drop-shadow(-4px 2px 8px #a78bfa);
+		filter: blur(0);
+    }
+    30% {
+		filter: drop-shadow(3px -5px 15px #c4b5fd);
+		filter: blur(1px);
+    }
+    65% {
+		filter: drop-shadow(-2px -4px 20px #8b5cf6);
+		filter: blur(0);
+    }
+    100% {
+		filter: drop-shadow(5px 3px 12px #a78bfa);
+		filter: blur(2px);
+    }
 }
 
 @media(max-width:800px) {

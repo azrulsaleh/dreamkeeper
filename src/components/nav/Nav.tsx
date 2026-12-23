@@ -1,5 +1,4 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
-import { Placeholder } from '../../svg/site/Placeholder'
 
 export const Nav = () => {
 	const [menuOpen, setMenuOpen] = useState(false);
