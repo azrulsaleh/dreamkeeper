@@ -13,9 +13,7 @@
 	justify-content: center;
 }
 
-.benefits svg {
-	background-color: color-mix(in srgb, var(--color-main) 20%, transparent);
-	border-radius: 100%;
+.benefits picture {
 	width: 4rem;
 	height: auto;
 	margin-right: 1rem;

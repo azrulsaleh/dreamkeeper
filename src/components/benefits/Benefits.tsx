@@ -1,27 +1,50 @@
-import { Faders } from "../../svg/benefits/Faders";
-import { MusicNote } from "../../svg/benefits/MusicNote";
-import { Wave } from "../../svg/benefits/Wave";
-
 export const Benefits = () => {
 	return (
 		<section id="about" className="content-area">
 			<div className="panel benefits">
 				<div data-reveal>
-					<MusicNote />
+					<picture>
+						<source
+							srcSet="pictures/BenefitsIcon/UI_Note.webp"
+							type="image/webp"
+						/>
+						<img
+							src="pictures/BenefitsIcon/UI_Note.png"
+							alt="Musical note icon"
+						/>
+					</picture>
 					<span>
 						<b>Gentle music</b>
 						<small>Slowly evolving lullabies for piano, cello and voice</small>
 					</span>
 				</div>
 				<div data-reveal>
-					<Wave />
+					<picture>
+						<source
+							srcSet="pictures/BenefitsIcon/UI_Calm.webp"
+							type="image/webp"
+						/>
+						<img
+							src="pictures/BenefitsIcon/UI_Calm.png"
+							alt="Calming wave icon"
+						/>
+					</picture>
 					<span>
 						<b>Calming noise</b>
 						<small>Soft ambient sound to soothe and settle</small>
 					</span>
 				</div>
 				<div data-reveal>
-					<Faders />
+					<picture>
+						<source
+							srcSet="pictures/BenefitsIcon/UI_Mixer.webp"
+							type="image/webp"
+						/>
+						<img
+							src="pictures/BenefitsIcon/UI_Mixer.png"
+							alt="Mixer icon"
+						/>
+					</picture>
 					<span>
 						<b>Shape the mix</b>
 						<small>Blend and soften until it feels right for your child</small>
