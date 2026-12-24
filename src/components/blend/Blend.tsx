@@ -1,11 +1,11 @@
 import { usePlayerSettingsStore } from '../../store/playerSettingsStore';
 
 const blends = [
-	['BlueBearReading.webp', 'Soft and minimal', 'A gentle blend with space to breathe'],
-	['FairyCastle.webp', 'Soft and minimal', 'A gentle blend with space to breathe'],
-	['ForestShootingStar.webp', 'Soft and minimal', 'A gentle blend with space to breathe'],
-	['StarsWithFaces.webp', 'Soft and minimal', 'A gentle blend with space to breathe'],
-	['BearReadingToAnimals.webp', 'Soft and minimal', 'A gentle blend with space to breathe'],
+	['BlueBearReading.webp', 'Dreamkeeper', 'The album mix, with a soft layer of noise'],
+	['FairyCastle.webp', 'Soft and Ambient', 'Hazy, mellow textures with rounded edges'],
+	['ForestShootingStar.webp', 'Moonlight Piano', 'Led by the piano, slow and simple'],
+	['StarsWithFaces.webp', 'Starlight Voices', 'Airy vocals drifting through gentle ambience'],
+	['BearReadingToAnimals.webp', 'Warm and Cozy', 'Low, muffled tones under a blanket of noise'],
 ]
 
 export const Blend = () => {

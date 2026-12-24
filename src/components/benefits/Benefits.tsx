@@ -9,22 +9,22 @@ export const Benefits = () => {
 				<div data-reveal>
 					<MusicNote />
 					<span>
-						<b>Beautiful music</b>
-						<small>Gentle, evolving compositions that support rest</small>
+						<b>Gentle music</b>
+						<small>Slowly evolving lullabies for piano, cello and voice</small>
 					</span>
 				</div>
 				<div data-reveal>
 					<Wave />
 					<span>
-						<b>Calming sounds</b>
-						<small>Nature and noise profiles to soothe and settle</small>
+						<b>Calming noise</b>
+						<small>Soft ambient sound to soothe and settle</small>
 					</span>
 				</div>
 				<div data-reveal>
 					<Faders />
 					<span>
-						<b>Shape the sound</b>
-						<small>Adjust layers and filters to find what works</small>
+						<b>Shape the mix</b>
+						<small>Blend and soften until it feels right for your child</small>
 					</span>
 				</div>
 			</div>

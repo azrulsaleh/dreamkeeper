@@ -19,7 +19,7 @@ export const Landing = () => {
 					<span className="nowrap">little dreamers</span>
 				</h1>
 			</div>
-			<p className="sublead">A customizable lullaby experience guided by research, and designed for comfort.</p>
+			<p className="sublead">A collection of lullabies to shape for your child. Soften the sound, blend in ambient noise and find the mix that comforts them.</p>
 			<div className="actions">
 				<a href="#player" className="button">Try the player</a>
 				<a href="#player" className="button outline" style={{outlineWidth:"2px"}}>
@@ -38,7 +38,7 @@ export const Landing = () => {
 						alt="Australia outline"
 					/>
 				</picture>
-				<p>Developed in consultation with<br/> sleep researchers in Australia</p>
+				<p>An Australian project, shaped<br/>with care and a little sleep science.</p>
 			</div>
 			<div className="art">
 				<picture>
