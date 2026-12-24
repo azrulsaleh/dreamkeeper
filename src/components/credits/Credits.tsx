@@ -1,5 +1,3 @@
-import { Overlay } from "../overlay/Overlay";
-
 type Acknowledgement = [
 	string,
 	[string, string][]
@@ -79,7 +77,6 @@ export const Credits = () => {
 					</div>
 				</div>
 			</div>
-			<Overlay />
 		</section>
 	);
 }
