@@ -41,12 +41,15 @@
 }
 
 .blend-card {
-	flex: 1 1 160px;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
 	max-width: 200px;
 	justify-self: center;
 	overflow: hidden;
 	border: 1px solid var(--color-main-light);
 	border-radius: 1rem;
+	/* align-items: stretch; */
 }
 .blend-card img {
 	width: 100%;
@@ -56,19 +59,22 @@
 .blend-card .info {
 	display: flex;
 	flex-direction: column;
+	flex: 1;
 	padding: 1rem;
 }
 .blend-card h3 {
-	font-size: 1rem;
+	font-size: clamp(0.875rem,1cqw,1rem);
 	margin-bottom: 0.5rem;
 	line-height: 1.4;
 }
 .blend-card p {
+	flex: 1;
 	font-size: .75rem;
 	margin-bottom: 0.75rem;
 	line-height: 1.2;
 }
 .blend-card button {
 	font-size: .85rem;
+	margin-top: auto;
 	margin-bottom: 0.5rem;
 }
