@@ -19,11 +19,11 @@ const BLEND_PRESETS: Array<{
 	noiseVolume: number;
 	activeNoise: NoiseMode;
 }> = [
-	{ volumes: [0, -10, -15, -5], activeFilter: 'gentle', noiseVolume: -30, activeNoise: 'brown' },
-	{ volumes: [-15, -5, -10, 0], activeFilter: 'warm', noiseVolume: -35, activeNoise: 'pink' },
-	{ volumes: [-5, 0, -15, -10], activeFilter: 'deep', noiseVolume: -45, activeNoise: 'white' },
-	{ volumes: [-10, -15, 0, -5], activeFilter: 'gentle', noiseVolume: -35, activeNoise: 'brown' },
-	{ volumes: [0, 0, 0, 0], activeFilter: 'off', noiseVolume: -20, activeNoise: 'off' },
+	{ volumes: [-11, -11, -11, -11], activeFilter: 'gentle', noiseVolume: -45, activeNoise: 'white' },
+	{ volumes: [-32, -16, -17, -6], activeFilter: 'warm', noiseVolume: -31, activeNoise: 'brown' },
+	{ volumes: [-11, -60, -60, -6], activeFilter: 'warm', noiseVolume: -27, activeNoise: 'white' },
+	{ volumes: [-60, -9, -60, -6], activeFilter: 'deep', noiseVolume: -23, activeNoise: 'brown' },
+	{ volumes: [-60, -9, -60, -6], activeFilter: 'deep', noiseVolume: -30, activeNoise: 'brown' },
 ];
 
 interface PersistedPlayerSettings {
