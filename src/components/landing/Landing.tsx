@@ -1,6 +1,6 @@
 export const Landing = () => {
 	return (
-		<section id="about" className="landing content-area">
+		<section className="landing content-area">
 			<div className="lead">
 				<picture>
 					<source

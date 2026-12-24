@@ -53,13 +53,13 @@ export const Nav = () => {
 					className={menuOpen ? 'nav-open' : ''}
 					onKeyDown={onMenuKeyDown}
 				>
-					<a href="#home" onClick={closeMenu}>Home</a>
 					<a href="#about" onClick={closeMenu}>About</a>
 					<a href="#player" onClick={closeMenu}>The Player</a>
-					<a href="#credits" onClick={closeMenu}>Credits</a>
+					<a href="#steps" onClick={closeMenu}>Steps</a>
+					<a href="#stream" onClick={closeMenu}>Stream</a>
 					<a href="#contact" onClick={closeMenu}>Contact</a>
+					<a href="#credits" onClick={closeMenu}>Credits</a>
 				</nav>
-				<a href="#player" className="cta text-center">Jump to Player</a>
 			</div>
 		</header>
 	);

@@ -4,7 +4,7 @@ import { Wave } from "../../svg/benefits/Wave";
 
 export const Benefits = () => {
 	return (
-		<section className="content-area">
+		<section id="about" className="content-area">
 			<div className="panel benefits">
 				<div data-reveal>
 					<MusicNote />

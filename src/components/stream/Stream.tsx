@@ -9,7 +9,7 @@ const streaming = [
 
 export const Stream = () => {
 	return (
-		<section className="content-area">
+		<section id="stream" className="content-area">
 			<div data-reveal-group className="panel stream">
 				<img data-reveal className="album-cover" src={`pictures/AlbumArtwork/herobanner.webp`} alt="Dreamkeeper album cover"/>
 				<h2 data-reveal>Stream <span style={{color:"var(--color-main)"}}>Dreamkeeper: The Album</span></h2>
