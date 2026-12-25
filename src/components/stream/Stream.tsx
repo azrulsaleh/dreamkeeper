@@ -1,10 +1,10 @@
 const albumQuery = encodeURIComponent('Adam Burgess Dreamkeeper');
 const streaming = [
-	{ image: 'SpotifyLogo.webp', name: 'Spotify', href: `https://open.spotify.com/search/${albumQuery}` },
-	{ image: 'AppleMusicLogo.webp', name: 'Apple Music', href: `https://music.apple.com/search?term=${albumQuery}` },
-	{ image: 'DeezerLogo.webp', name: 'Deezer', href: `https://www.deezer.com/search/${albumQuery}` },
-	{ image: 'AmazonMusicLogo.webp', name: 'Amazon Music', href: `https://music.amazon.com/search/${albumQuery}` },
-	{ image: 'YoutubeMusicLogo.webp', name: 'YouTube Music', href: `https://music.youtube.com/search?q=${albumQuery}` },
+	{ image: 'SpotifyLogo', name: 'Spotify', href: `https://open.spotify.com/search/${albumQuery}` },
+	{ image: 'AppleMusicLogo', name: 'Apple Music', href: `https://music.apple.com/search?term=${albumQuery}` },
+	{ image: 'DeezerLogo', name: 'Deezer', href: `https://www.deezer.com/search/${albumQuery}` },
+	{ image: 'AmazonMusicLogo', name: 'Amazon Music', href: `https://music.amazon.com/search/${albumQuery}` },
+	{ image: 'YoutubeMusicLogo', name: 'YouTube Music', href: `https://music.youtube.com/search?q=${albumQuery}` },
 ]
 
 export const Stream = () => {
@@ -16,7 +16,10 @@ export const Stream = () => {
 				<div className="stream-grid">
 					{streaming.map(({ image, name, href }) =>
 						<a data-reveal-child key={image} href={href} target="_blank" rel="noopener noreferrer">
-							<img src={`pictures/06.AlbumBanner/${image}`} alt=""/>
+							<picture>
+								<source srcSet={`pictures/StreamIcon/${image}.webp`} type="image/webp"/>
+								<img src={`pictures/StreamIcon/${image}.png`} alt=""/>
+							</picture>
 							<span>{name}</span>
 						</a>
 					)}

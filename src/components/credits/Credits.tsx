@@ -1,3 +1,28 @@
+const creditsArt = [
+	{
+		image: 'AdamBurgess',
+		alt: 'Adam Burgess credited for composer, creator and piano artwork',
+		name: 'Adam Burgess',
+		extra: 'Composer and creator',
+		instrument: 'Piano',
+		anim: 'bop',
+	}, 
+	{
+		image: 'AnitaQuayle',
+		alt: 'Anita Quayle credited for cello artwork',
+		name: 'Anita Quayle',
+		instrument: 'Cello',
+		anim: 'rotate',
+	}, 
+	{
+		image: 'BronwynHicks',
+		alt: 'Bronwyn Hicks credited for vocals artwork',
+		name: 'Bronwyn Hicks',
+		instrument: 'Vocals',
+		anim: 'sway',
+	},
+]
+
 type Acknowledgement = [
 	string,
 	[string, string][]
@@ -27,6 +52,7 @@ const acknowledgement: Acknowledgement[] = [
 		]
 	]
 ]
+
 export const Credits = () => {
 	return (
 		<section id="credits" className="content-area relative">
@@ -37,11 +63,22 @@ export const Credits = () => {
 						<h3 data-reveal>Meet the creators behind Dreamkeeper</h3>
 						<p data-reveal>We're composers, musicians, artists and dreamers, creating gentle sound worlds to help little ones rest and recharge.</p>
 					</div>
-					<img
-						data-reveal
-						src={`pictures/07.Credits/credits.webp`}
-						alt="Dreamkeeper creators Adam Burgess, Anita Quayle and Bronwyn Rose"
-					/>
+					<div className="trio">
+						{creditsArt.map(({ image, alt, name, extra, instrument, anim }) =>
+							<div data-reveal key={image} className="frame">
+								<picture>
+									<source srcSet={`pictures/CreditsArt/${image}.webp`} type="image/webp" />
+									<img src={`pictures/CreditsArt/${image}.png`} alt={`${alt}`} className={`${anim}`}/>
+								</picture>
+								<div>
+									<h3>{name}</h3>
+									<h4>{extra}</h4>
+								</div>
+								<hr />
+								<h4>{instrument}</h4>
+							</div>
+						)}
+					</div>
 				</div>
 				<div className="panel">
 					<ul>

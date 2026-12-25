@@ -10,6 +10,7 @@
 }
 .credits .details {
 	margin-top: 1rem;
+	flex: 2;
 }
 .credits h2 {
 	font-size: 1.5rem;
@@ -26,11 +27,84 @@
 .credits p {
 	font-size: 0.875rem;
 }
-.credits .info>img {
-	width: clamp(500px,50vw,600px);
-	height: auto;
+.credits .trio {
+	display: flex;
+	gap: 1rem;
+	flex: 3;
+}
+.credits .trio .frame {
+	display: grid;
+	width: 100%;
+	grid-template-columns: 1fr;
+	grid-template-rows: 100px 20px 0px 4px;
+	gap: 1rem;
+	background-color: var(--color-bg-light);
+	border-radius: 1vh;
+	border: 1px solid var(--color-main-light);
+	padding: 1rem;
+	align-content: center;
+	align-items: center;
+}
+.credits .trio img {
+	width: auto;
+	height: 100px;
 	object-fit: contain;
 	margin: auto;
+}
+.credits .trio .bop {
+	animation: animBop 2.4s ease-in-out alternate infinite;
+}
+@keyframes animBop {
+	0% {
+		transform: translateY(-2px);
+	}
+	100% {
+		transform: translateY(2px);
+	}
+}
+.credits .trio .rotate {
+	animation: animRotate 1.6s ease-in-out alternate infinite;
+}
+@keyframes animRotate {
+	0% {
+		transform: rotate3d(0, 0, 0, 20deg);
+	}
+	100% {
+		transform: rotate3d(0, 1, 0, 20deg);
+	}
+}
+.credits .trio .sway {
+	animation: animSway 3.2s ease-in-out alternate infinite;
+}
+@keyframes animSway {
+	0% {
+		rotate: -2deg;
+	}
+	100% {
+		rotate: 2deg;
+	}
+}
+
+.credits .trio h3 {
+	font-size: clamp(0.75rem,1.5vw,1rem);
+	text-align: center;
+	line-height: 0.5;
+}
+.credits .trio h4 {
+	text-align: center;
+	font-size: 0.75rem;
+	color: var(--color-main);
+}
+.credits .trio hr {
+	border: none;
+	height: 1px;
+	background: linear-gradient(
+        to right,
+        transparent,
+        var(--color-main-light) 25%,
+        var(--color-main-light) 75%,
+        transparent
+    );
 }
 .credits ul {
 	display: grid;
