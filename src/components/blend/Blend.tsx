@@ -1,11 +1,41 @@
 import { usePlayerSettingsStore } from '../../store/playerSettingsStore';
 
 const blends = [
-	['BlueBearReading.webp', 'Dreamkeeper', 'The album mix, with a soft layer of noise'],
-	['FairyCastle.webp', 'Soft and Ambient', 'Hazy, mellow textures with rounded edges'],
-	['ForestShootingStar.webp', 'Moonlight Piano', 'Led by the piano, slow and simple'],
-	['StarsWithFaces.webp', 'Starlight Voices', 'Airy vocals drifting through gentle ambience'],
-	['BearReadingToAnimals.webp', 'Warm and Cozy', 'Low, muffled tones under a blanket of noise'],
+	{
+		image: 'BlueBearReading.webp',
+		title: 'Dreamkeeper',
+		desc: 'The album mix, with a soft layer of noise',
+		width: 781,
+		height: 781,
+	},
+	{
+		image: 'FairyCastle.webp',
+		title: 'Soft and Ambient',
+		desc: 'Hazy, mellow textures with rounded edges',
+		width: 766,
+		height: 669,
+	},
+	{
+		image: 'ForestShootingStar.webp',
+		title: 'Moonlight Piano',
+		desc: 'Led by the piano, slow and simple',
+		width: 766,
+		height: 675,
+	},
+	{
+		image: 'StarsWithFaces.webp',
+		title: 'Starlight Voices',
+		desc: 'Airy vocals drifting through gentle ambience',
+		width: 750,
+		height: 679,
+	},
+	{
+		image: 'BearReadingToAnimals.webp',
+		title: 'Warm and Cozy',
+		desc: 'Low, muffled tones under a blanket of noise',
+		width: 765,
+		height: 713,
+	},
 ]
 
 export const Blend = () => {
@@ -15,11 +45,13 @@ export const Blend = () => {
 		<>
 			<h2 data-reveal style={{textAlign:"center", fontSize:"1.5rem"}}>Choose a blend</h2>
 			<div className="blend-grid">
-				{blends.map(([image,title,desc], index)=>
+				{blends.map(({image, title, desc, width, height}, index)=>
 					<article data-reveal className="blend-card" key={image}>
 						<img
 							src={`pictures/BlendPresets/${image}`}
 							alt={`${title} blend artwork`}
+							width={width}
+							height={height}
 							loading="lazy"
 							decoding="async"
 						/>

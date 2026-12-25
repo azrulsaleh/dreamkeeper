@@ -6,14 +6,16 @@
 		"stream-art stream-links";
 	gap: 0.5rem;
 	position: relative;
-	/* background-image: url('/pictures/06.AlbumBanner/StarsWithFaces.webp'); */
-	/* background-size: 50% auto; */
-	/* background-repeat: no-repeat; */
-	/* background-position: 100% 0%; */
-	/* object-fit: cover; */
 }
-.stream img {
+.stream > picture {
 	grid-area: stream-art;
+	min-width: 0;
+	min-height: 0;
+}
+.stream > picture img {
+	display: block;
+	width: 100%;
+	height: 100%;
 	object-fit: contain;
 	border-radius: .5rem;
 }

@@ -5,7 +5,9 @@ const creditsArt = [
 		name: 'Adam Burgess',
 		extra: 'Composer and creator',
 		instrument: 'Piano',
-		anim: 'bop',
+		anim: 'sway',
+		width: 360,
+		height: 310,
 	}, 
 	{
 		image: 'AnitaQuayle',
@@ -13,13 +15,17 @@ const creditsArt = [
 		name: 'Anita Quayle',
 		instrument: 'Cello',
 		anim: 'rotate',
+		width: 360,
+		height: 609,
 	}, 
 	{
 		image: 'BronwynHicks',
 		alt: 'Bronwyn Hicks credited for vocals artwork',
 		name: 'Bronwyn Hicks',
 		instrument: 'Vocals',
-		anim: 'sway',
+		anim: 'bop',
+		width: 360,
+		height: 328,
 	},
 ]
 
@@ -64,13 +70,15 @@ export const Credits = () => {
 						<p data-reveal>We're composers, musicians, artists and dreamers, creating gentle sound worlds to help little ones rest and recharge.</p>
 					</div>
 					<div className="trio">
-						{creditsArt.map(({ image, alt, name, extra, instrument, anim }) =>
+						{creditsArt.map(({ image, alt, name, extra, instrument, anim, width, height }) =>
 							<div data-reveal key={image} className="frame">
 								<picture>
 									<source srcSet={`pictures/CreditsArt/${image}.webp`} type="image/webp" />
 									<img
 										src={`pictures/CreditsArt/${image}.png`}
 										alt={`${alt}`} className={`${anim}`}
+										width={width}
+										height={height}
 										loading="lazy"
 										decoding="async"
 									/>
@@ -113,6 +121,8 @@ export const Credits = () => {
 							<img
 								src={`pictures/Creative_Australia_Govt/Creative_Australia_Govt.png`}
 								alt="Australian Government and Creative Australia"
+								width={1440}
+								height={320}
 								loading="lazy"
 								decoding="async"
 							/>

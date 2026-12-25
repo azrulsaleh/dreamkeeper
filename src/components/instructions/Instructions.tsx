@@ -1,8 +1,32 @@
 const steps = [
-  ['01.Click', 'Choose a blend', 'Pick a starting blend that feels right.'],
-  ['02.Faders', 'Adjust the layers', 'Shape the music with easy, intuitive controls.'],
-  ['03.MusicNote', 'Music adapts', 'Dreamkeeper responds and creates in real time.'],
-  ['04.Heart', 'Rest and reset', 'Calm, comforting music for better rest.'],
+	{
+		image: '01.Click',
+		title: 'Choose a blend',
+		desc: 'Pick a starting blend that feels right.',
+		width: 288,
+		height: 107,
+	},
+	{
+		image: '02.Faders',
+		title: 'Adjust the layers',
+		desc: 'Shape the music with easy, intuitive controls.',
+		width: 288,
+		height: 129,
+	},
+	{
+		image: '03.MusicNote',
+		title: 'Music adapts',
+		desc: 'Dreamkeeper responds and creates in real time.',
+		width: 288,
+		height: 138,
+	},
+	{
+		image: '04.Heart',
+		title: 'Rest and reset',
+		desc: 'Calm, comforting music for better rest.',
+		width: 288,
+		height: 118,
+	},
 ]
 
 export const Instructions = () => {
@@ -11,13 +35,15 @@ export const Instructions = () => {
 			<div className="panel">
 				<h2 data-reveal className="instructions-title">Create the perfect music for your child</h2>
 				<div className="instructions">
-					{steps.map(([image,title,desc])=>
+					{steps.map(({image, title, desc, width, height})=>
 						<article data-reveal key={image}>
 							<picture>
 								<source srcSet={`pictures/StepsIcon/${image}.webp`} type="image/webp" />
 								<img
 									src={`pictures/StepsIcon/${image}.png`}
 									alt=""
+									width={width}
+									height={height}
 									loading="lazy"
 									decoding="async"
 									className='h-10 my-2'
@@ -39,6 +65,8 @@ export const Instructions = () => {
 				<img
 					src="pictures/Animals_AsleepBook/Animals_AsleepBook.png"
 					alt="Illustrated bedtime storybook"
+					width={288}
+					height={251}
 					loading="lazy"
 					decoding="async"
 					className="instructions-art"
