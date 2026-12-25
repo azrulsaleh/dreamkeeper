@@ -11,3 +11,12 @@ a:hover {
 a:active {
 	scale: 0.95;
 }
+
+@media (prefers-reduced-motion: reduce) {
+	a {
+		transition: none;
+	}
+	a:active {
+		scale: 1;
+	}
+}

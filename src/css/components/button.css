@@ -24,6 +24,15 @@
 	scale: 0.95;
 }
 
+@media (prefers-reduced-motion: reduce) {
+	.button {
+		transition: none;
+	}
+	.button:active {
+		scale: 1;
+	}
+}
+
 .button.outline {
 	background-color: transparent;
 	outline-color: transparent;

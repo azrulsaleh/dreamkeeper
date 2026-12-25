@@ -167,6 +167,15 @@
     }
 }
 
+@media (prefers-reduced-motion: reduce) {
+	.landing *,
+	.landing *::before,
+	.landing *::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}
+
 @media(max-width:800px) {
 	.landing {
 		grid-template-columns: auto;

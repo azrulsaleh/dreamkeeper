@@ -85,6 +85,15 @@
 	}
 }
 
+@media (prefers-reduced-motion: reduce) {
+	.credits .trio .bop,
+	.credits .trio .rotate,
+	.credits .trio .sway {
+		animation: none;
+		transform: none;
+	}
+}
+
 .credits .trio h3 {
 	font-size: clamp(0.75rem,1.5vw,1rem);
 	text-align: center;

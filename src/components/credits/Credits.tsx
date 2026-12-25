@@ -107,7 +107,7 @@ export const Credits = () => {
 						</p>
 						<picture data-reveal>
 							<source
-								src={`pictures/Creative_Australia_Govt/Creative_Australia_Govt.webp`}
+								srcSet={`pictures/Creative_Australia_Govt/Creative_Australia_Govt.webp`}
 								type="image/webp"
 							/>
 							<img
