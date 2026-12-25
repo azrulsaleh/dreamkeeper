@@ -115,6 +115,9 @@
         transparent
     );
 }
+.credits>.panel {
+	background-color: var(--color-bg-light);
+}
 .credits ul {
 	display: grid;
 	grid-template-columns: repeat(3,1fr);

@@ -72,7 +72,7 @@ const Player_Header = ({
 					flex flex-col gap-1 pl-3
 					w-full place-content-center place-items-start
 				'>
-					<h1 className="text-neutral-7">{title}</h1>
+					<h3 className="text-neutral-7">{title}</h3>
 					<h4 className='text-primary-10'>
 						{formatTime(currentTime)} / {formatTime(duration)}
 					</h4>
