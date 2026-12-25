@@ -49,7 +49,7 @@ export const Blend = () => {
 					<article data-reveal className="blend-card" key={image}>
 						<img
 							src={`pictures/BlendPresets/${image}`}
-							alt={`${title} blend artwork`}
+							alt=''
 							width={width}
 							height={height}
 							loading="lazy"

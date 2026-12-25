@@ -3,15 +3,8 @@ export const Landing = () => {
 		<section className="landing content-area">
 			<div className="lead">
 				<picture>
-					<source
-						srcSet="pictures/Moon/Moon.webp"
-						type="image/webp"
-					/>
-					<img
-						src="pictures/Moon/Moon.png"
-						alt="Moon artwork"
-						className="moon"
-					/>
+					<source srcSet="pictures/Moon/Moon.webp" type="image/webp" />
+					<img src="pictures/Moon/Moon.png" alt="" className="moon" />
 				</picture>
 				<h1>
 					<span className="nowrap">Gentle music for</span>
@@ -35,7 +28,7 @@ export const Landing = () => {
 					/>
 					<img
 						src="pictures/AustraliaIcon/AustraliaIcon.png"
-						alt="Australia outline"
+						alt=""
 					/>
 				</picture>
 				<p>An Australian project, shaped<br/>with care and a little sleep science.</p>
@@ -59,7 +52,7 @@ export const Landing = () => {
 						/>
 						<img
 							src="pictures/AlbumArtwork/AlbumSparkles.png"
-							alt="Dreamkeeper album sparkles"
+							alt=""
 						/>
 					</picture>
 					<picture>
@@ -80,7 +73,7 @@ export const Landing = () => {
 					/>
 					<img
 						src="pictures/AlbumArtwork/AlbumText.png"
-						alt="Dreamkeeper album text"
+						alt=""
 					/>
 				</picture>
 			</div>

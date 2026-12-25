@@ -1,7 +1,7 @@
 const creditsArt = [
 	{
 		image: 'AdamBurgess',
-		alt: 'Adam Burgess credited for composer, creator and piano artwork',
+		alt: '',
 		name: 'Adam Burgess',
 		extra: 'Composer and creator',
 		instrument: 'Piano',
@@ -11,7 +11,7 @@ const creditsArt = [
 	}, 
 	{
 		image: 'AnitaQuayle',
-		alt: 'Anita Quayle credited for cello artwork',
+		alt: '',
 		name: 'Anita Quayle',
 		instrument: 'Cello',
 		anim: 'rotate',
@@ -20,7 +20,7 @@ const creditsArt = [
 	}, 
 	{
 		image: 'BronwynHicks',
-		alt: 'Bronwyn Hicks credited for vocals artwork',
+		alt: '',
 		name: 'Bronwyn Hicks',
 		instrument: 'Vocals',
 		anim: 'bop',
