@@ -68,7 +68,12 @@ export const Credits = () => {
 							<div data-reveal key={image} className="frame">
 								<picture>
 									<source srcSet={`pictures/CreditsArt/${image}.webp`} type="image/webp" />
-									<img src={`pictures/CreditsArt/${image}.png`} alt={`${alt}`} className={`${anim}`}/>
+									<img
+										src={`pictures/CreditsArt/${image}.png`}
+										alt={`${alt}`} className={`${anim}`}
+										loading="lazy"
+										decoding="async"
+									/>
 								</picture>
 								<div>
 									<h3>{name}</h3>
@@ -100,15 +105,16 @@ export const Credits = () => {
 						<p data-reveal>
 							This project has been assisted by the Australian Government through Creative Australia, its principal arts investment and advisory body
 						</p>
-						<picture>
+						<picture data-reveal>
 							<source
 								src={`pictures/Creative_Australia_Govt/Creative_Australia_Govt.webp`}
 								type="image/webp"
 							/>
 							<img
-								data-reveal
 								src={`pictures/Creative_Australia_Govt/Creative_Australia_Govt.png`}
 								alt="Australian Government and Creative Australia"
+								loading="lazy"
+								decoding="async"
 							/>
 						</picture>
 					</div>

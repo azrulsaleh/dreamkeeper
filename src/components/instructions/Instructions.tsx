@@ -18,6 +18,8 @@ export const Instructions = () => {
 								<img
 									src={`pictures/StepsIcon/${image}.png`}
 									alt=""
+									loading="lazy"
+									decoding="async"
 									className='h-10 my-2'
 								/>
 							</picture>
@@ -29,7 +31,7 @@ export const Instructions = () => {
 					)}
 				</div>
 			</div>
-			<picture>
+			<picture data-reveal>
 				<source
 					srcSet="pictures/Animals_AsleepBook/Animals_AsleepBook.webp"
 					type="image/webp"
@@ -37,7 +39,8 @@ export const Instructions = () => {
 				<img
 					src="pictures/Animals_AsleepBook/Animals_AsleepBook.png"
 					alt="Illustrated bedtime storybook"
-					data-reveal
+					loading="lazy"
+					decoding="async"
 					className="instructions-art"
 				/>
 			</picture>

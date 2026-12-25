@@ -81,42 +81,42 @@ describe('player settings store', () => {
 
 		applyBlendPreset(0);
 		expect(usePlayerSettingsStore.getState()).toMatchObject({
-			volumes: [0, -10, -15, -5],
-			noiseVolume: -30,
+			volumes: [-11, -11, -11, -11],
+			noiseVolume: -45,
 			activeFilter: 'gentle',
-			activeNoise: 'brown',
+			activeNoise: 'white',
 		});
 
 		applyBlendPreset(1);
 		expect(usePlayerSettingsStore.getState()).toMatchObject({
-			volumes: [-15, -5, -10, 0],
-			noiseVolume: -35,
+			volumes: [-32, -16, -17, -6],
+			noiseVolume: -31,
 			activeFilter: 'warm',
-			activeNoise: 'pink',
+			activeNoise: 'brown',
 		});
 
 		applyBlendPreset(2);
 		expect(usePlayerSettingsStore.getState()).toMatchObject({
-			volumes: [-5, 0, -15, -10],
-			noiseVolume: -45,
-			activeFilter: 'deep',
+			volumes: [-11, -60, -60, -6],
+			noiseVolume: -27,
+			activeFilter: 'warm',
 			activeNoise: 'white',
 		});
 
 		applyBlendPreset(3);
 		expect(usePlayerSettingsStore.getState()).toMatchObject({
-			volumes: [-10, -15, 0, -5],
-			noiseVolume: -35,
-			activeFilter: 'gentle',
+			volumes: [-60, -9, -60, -6],
+			noiseVolume: -23,
+			activeFilter: 'deep',
 			activeNoise: 'brown',
 		});
 
 		applyBlendPreset(4);
 		expect(usePlayerSettingsStore.getState()).toMatchObject({
-			volumes: [0, 0, 0, 0],
-			noiseVolume: -20,
-			activeFilter: 'off',
-			activeNoise: 'off',
+			volumes: [-60, -9, -60, -6],
+			noiseVolume: -30,
+			activeFilter: 'deep',
+			activeNoise: 'brown',
 		});
 	});
 

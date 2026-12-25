@@ -1,13 +1,46 @@
-import { useEffect } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { Nav } from './components/nav/Nav'
 import { Landing } from './components/landing/Landing'
 import { Blend } from './components/blend/Blend'
-import Player from './components/player/Player'
 import { Benefits } from './components/benefits/Benefits'
 import { Instructions } from './components/instructions/Instructions'
 import { Stream } from './components/stream/Stream'
 import { Contact } from './components/contact/Contact'
 import { Credits } from './components/credits/Credits'
+
+const Player = lazy(() => import('./components/player/Player'));
+
+function DeferredPlayer() {
+	const containerRef = useRef<HTMLDivElement>(null);
+	const [shouldMount, setShouldMount] = useState(false);
+
+	useEffect(() => {
+		const container = containerRef.current;
+		if (!container || !('IntersectionObserver' in window)) {
+			setShouldMount(true);
+			return;
+		}
+
+		const observer = new IntersectionObserver(([entry]) => {
+			if (entry.isIntersecting) {
+				setShouldMount(true);
+				observer.disconnect();
+			}
+		}, { rootMargin: '600px 0px' });
+		observer.observe(container);
+		return () => observer.disconnect();
+	}, []);
+
+	return (
+		<div ref={containerRef}>
+			{shouldMount && (
+				<Suspense fallback={<div className="player" aria-hidden="true" />}>
+					<Player />
+				</Suspense>
+			)}
+		</div>
+	);
+}
 
 function App() {
 	useEffect(() => {
@@ -72,7 +105,7 @@ function App() {
 				<section id="player" className="content-area">
 					<div className='panel'>
 						<Blend />
-						<Player/>
+						<DeferredPlayer />
 					</div>
 				</section>
 				<Instructions />

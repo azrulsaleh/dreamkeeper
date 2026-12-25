@@ -17,7 +17,12 @@ export const Blend = () => {
 			<div className="blend-grid">
 				{blends.map(([image,title,desc], index)=>
 					<article data-reveal className="blend-card" key={image}>
-						<img src={`pictures/BlendPresets/${image}`} alt={`${title} blend artwork`}/>
+						<img
+							src={`pictures/BlendPresets/${image}`}
+							alt={`${title} blend artwork`}
+							loading="lazy"
+							decoding="async"
+						/>
 						<div className="info">
 							<h3>{title}</h3>
 							<p>{desc}</p>

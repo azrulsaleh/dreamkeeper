@@ -11,6 +11,8 @@ export const Benefits = () => {
 						<img
 							src="pictures/BenefitsIcon/UI_Note.png"
 							alt="Musical note icon"
+							loading="lazy"
+							decoding="async"
 						/>
 					</picture>
 					<span>
@@ -27,6 +29,8 @@ export const Benefits = () => {
 						<img
 							src="pictures/BenefitsIcon/UI_Calm.png"
 							alt="Calming wave icon"
+							loading="lazy"
+							decoding="async"
 						/>
 					</picture>
 					<span>
@@ -43,6 +47,8 @@ export const Benefits = () => {
 						<img
 							src="pictures/BenefitsIcon/UI_Mixer.png"
 							alt="Mixer icon"
+							loading="lazy"
+							decoding="async"
 						/>
 					</picture>
 					<span>
