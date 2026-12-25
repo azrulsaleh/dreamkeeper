@@ -17,9 +17,76 @@
 	<meta name="twitter:title" content="Dreamkeeper — Gentle music for little dreamers" />
 	<meta name="twitter:description" content="A collection of lullabies to shape for your child." />
 	<meta name="twitter:image" content="https://azrulsaleh.github.io/dreamkeeper/pictures/AlbumArtwork/AlbumBacking.webp" />
+	
 	<script type="application/ld+json">
-		{"@context":"https://schema.org","@type":"WebSite","name":"Dreamkeeper","url":"https://azrulsaleh.github.io/dreamkeeper/"}
+	{
+		"@context": "https://schema.org",
+		"@graph": [
+			{
+				"@type": "WebSite",
+				"@id": "https://azrulsaleh.github.io/dreamkeeper/#website",
+				"name": "Dreamkeeper",
+				"url": "https://azrulsaleh.github.io/dreamkeeper/",
+				"mainEntity": {
+					"@id": "https://azrulsaleh.github.io/dreamkeeper/#album"
+				}
+			},
+			{
+				"@type": "MusicAlbum",
+				"@id": "https://azrulsaleh.github.io/dreamkeeper/#album",
+				"name": "Dreamkeeper: The Album",
+				"url": "https://azrulsaleh.github.io/dreamkeeper/",
+				"image": "https://azrulsaleh.github.io/dreamkeeper/pictures/AlbumArtwork/AlbumBacking.webp",
+				"byArtist": {
+					"@type": "Person",
+					"@id": "https://azrulsaleh.github.io/dreamkeeper/#artist",
+					"name": "Adam Burgess"
+				},
+				"datePublished": "2026-12-25",
+				"numTracks": 7,
+				"identifier": "PLACEHOLDER-ALBUM-ID",
+				"track": [
+					{
+						"@type": "MusicRecording",
+						"name": "Night Bloom",
+						"position": 1
+					},
+					{
+						"@type": "MusicRecording",
+						"name": "Rolling Tides",
+						"position": 2
+					},
+					{
+						"@type": "MusicRecording",
+						"name": "Beneath The Moon",
+						"position": 3
+					},
+					{
+						"@type": "MusicRecording",
+						"name": "Driftwood Dreams",
+						"position": 4
+					},
+					{
+						"@type": "MusicRecording",
+						"name": "Soft Wings",
+						"position": 5
+					},
+					{
+						"@type": "MusicRecording",
+						"name": "Garden Of Sleep",
+						"position": 6
+					},
+					{
+						"@type": "MusicRecording",
+						"name": "Dreamkeeper",
+						"position": 7
+					}
+				]
+			}
+		]
+	}
 	</script>
+
 
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
