@@ -64,7 +64,7 @@ const Player_Header = ({
 					px-3 leading-tight
 					text-neutral-7
 				'>
-					<h2>Dreamkeeper</h2>
+					<h3>Dreamkeeper</h3>
 					<h4>Player</h4>
 				</div>
 				<div className="divide-v"/>
@@ -73,7 +73,7 @@ const Player_Header = ({
 					w-full place-content-center place-items-start
 				'>
 					<h3 className="text-neutral-7">{title}</h3>
-					<h4 className='text-primary-10'>
+					<h4 className='text-primary-12'>
 						{formatTime(currentTime)} / {formatTime(duration)}
 					</h4>
 				</div>
@@ -96,7 +96,7 @@ const Player_Header = ({
 				flex place-content-center place-items-center gap-1
 				w-full
 			'>
-				<div className='w-10 text-neutral-6'>
+				<div className='w-10 text-neutral-8'>
 					<h4>{formatTime(currentTime)}</h4>
 				</div>
 				<div className='w-full flex place-items-center'>

@@ -44,7 +44,8 @@ const acknowledgement: Acknowledgement[] = [
 	[
 		"Technology & Research",
 		[
-			["Azrul Saleh", "Software Programming"],
+			// ["Azrul Saleh", "Software Programming"],
+			["Azrul Saleh", "Website & Audio Player"],
 			["Dr. Elizabeth Maher", "Research Consulting"],
 			["Dr. Jessica Guy", "Research Consulting"]
 		]
@@ -97,7 +98,7 @@ export const Credits = () => {
 					<ul>
 						{acknowledgement.map(([title, people]) =>
 							<li data-reveal key={title}>
-								<h6 style={{color:"var(--color-main"}}>{title}</h6>
+								<h4 style={{color:"var(--color-main"}}>{title}</h4>
 								<div className="ack">
 									{people.map(([name, role]) => 
 										<div key={name} className="person">

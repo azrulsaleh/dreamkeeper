@@ -42,6 +42,7 @@ export const Landing = () => {
 					<img
 						src="pictures/AlbumArtwork/AlbumBacking.png"
 						alt="Dreamkeeper album artwork"
+						fetchPriority="high"
 					/>
 				</picture>
 				<div className="sparkles-scroll">

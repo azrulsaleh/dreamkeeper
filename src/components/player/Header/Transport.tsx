@@ -36,7 +36,6 @@ function Transport({
 		<div
 			role="group"
 			aria-label="Playback controls"
-			aria-orientation="horizontal"
 			className='
 				flex place-content-center place-items-center gap-[clamp(0rem,1vw,0.5rem)]
 				h-auto w-full max-w-32

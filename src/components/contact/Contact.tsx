@@ -51,7 +51,7 @@ export const Contact = () => {
 						Email
 						<input name="email" type="email" autoComplete="email" required placeholder="Your email"/>
 					</label>
-					<label data-reveal className="wide">
+					<label data-reveal className="wide">``
 						Subject
 						<input name="subject" required placeholder="How can we help?"/>
 					</label>
