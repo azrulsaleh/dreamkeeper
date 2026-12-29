@@ -22,7 +22,7 @@ const BLEND_PRESETS: Array<{
 	{ volumes: [-11, -11, -11, -11], activeFilter: 'gentle', noiseVolume: -45, activeNoise: 'white' },
 	{ volumes: [-32, -16, -17, -6], activeFilter: 'warm', noiseVolume: -31, activeNoise: 'brown' },
 	{ volumes: [-11, -60, -60, -6], activeFilter: 'warm', noiseVolume: -27, activeNoise: 'white' },
-	{ volumes: [-60, -9, -60, -6], activeFilter: 'deep', noiseVolume: -23, activeNoise: 'brown' },
+	{ volumes: [-37, -37, -5, -6], activeFilter: 'deep', noiseVolume: -32, activeNoise: 'pink' },
 	{ volumes: [-60, -9, -60, -6], activeFilter: 'deep', noiseVolume: -30, activeNoise: 'brown' },
 ];
 
