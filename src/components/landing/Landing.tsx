@@ -12,7 +12,7 @@ export const Landing = () => {
 					<span className="nowrap">little dreamers</span>
 				</h1>
 			</div>
-			<p className="sublead">A collection of lullabies to shape for your child. Soften the sound, blend in ambient noise and find the blend that comforts them.</p>
+			<p className="sublead">A collection of lullabies to shape for your child. Soften the sound, mix in ambient noise and find the blend that comforts them</p>
 			<div className="actions">
 				<a href="#player" className="button">Try the player</a>
 				{/* <a href="#player" className="button outline" style={{outlineWidth:"2px"}}>
