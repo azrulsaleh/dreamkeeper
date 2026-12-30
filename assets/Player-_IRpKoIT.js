@@ -1,5 +1,5 @@
 const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/esm-BiHtef0u.js","assets/rolldown-runtime-XKyaHtl9.js"])))=>i.map(i=>d[i]);
-import{r as e}from"./rolldown-runtime-XKyaHtl9.js";import{i as t,n,r,t as i}from"./index-BUy33Zmi.js";var a=e(t(),1),o=r(),s=({isActive:e=0})=>(0,o.jsxs)(`svg`,{fill:`none`,viewBox:`0 0 48 48`,xmlns:`http://www.w3.org/2000/svg`,className:`pointer-events-none overflow-visible`,"aria-hidden":`true`,focusable:`false`,children:[(0,o.jsx)(`rect`,{height:`40`,width:`40`,rx:`20`,x:`4`,y:`4`,className:`
+import{r as e}from"./rolldown-runtime-XKyaHtl9.js";import{i as t,n,r,t as i}from"./index-BqoHVbPs.js";var a=e(t(),1),o=r(),s=({isActive:e=0})=>(0,o.jsxs)(`svg`,{fill:`none`,viewBox:`0 0 48 48`,xmlns:`http://www.w3.org/2000/svg`,className:`pointer-events-none overflow-visible`,"aria-hidden":`true`,focusable:`false`,children:[(0,o.jsx)(`rect`,{height:`40`,width:`40`,rx:`20`,x:`4`,y:`4`,className:`
 					${e?`fill-primary-3`:`fill-primary-7`}
 					stroke-primary-9 stroke-1
 				`}),(0,o.jsx)(`rect`,{height:`13`,width:`3`,x:`20`,y:`17`,rx:`1`,className:`${e?`fill-primary-16`:`fill-primary-18`}`}),(0,o.jsx)(`rect`,{height:`13`,width:`3`,x:`26`,y:`17`,rx:`1`,className:`${e?`fill-primary-16`:`fill-primary-18`}`})]}),c=({isActive:e=0})=>(0,o.jsxs)(`svg`,{fill:`none`,viewBox:`0 0 48 48`,xmlns:`http://www.w3.org/2000/svg`,"aria-hidden":`true`,focusable:`false`,className:`pointer-events-none overflow-visible`,children:[(0,o.jsx)(`rect`,{height:`40`,width:`40`,rx:`20`,x:`4`,y:`4`,className:`
@@ -45,11 +45,11 @@ import{r as e}from"./rolldown-runtime-XKyaHtl9.js";import{i as t,n,r,t as i}from
 			`,children:(0,o.jsx)(V,{})}),(0,o.jsx)(`div`,{className:`
 				[grid-area:box-split-v]
 				w-px h-full
-				bg-[linear-gradient(to_bottom,transparent,var(--color-main-light)_40%,var(--color-main-light)_60%,transparent)]
+				bg-[linear-gradient(to_bottom,transparent,var(--color-main-semi)_40%,var(--color-main-semi)_60%,transparent)]
 			`}),(0,o.jsx)(`div`,{className:`
 				[grid-area:box-split-h]
 				w-full h-px
-				bg-[linear-gradient(to_right,transparent,var(--color-main-light)_40%,var(--color-main-light)_60%,transparent)]
+				bg-[linear-gradient(to_right,transparent,var(--color-main-semi)_40%,var(--color-main-semi)_60%,transparent)]
 			`}),(0,o.jsx)(`div`,{className:`[grid-area:box-noiseSpace]`}),(0,o.jsx)(`div`,{className:`
 				[grid-area:box-noiseVolume]
 				flex mx-auto
