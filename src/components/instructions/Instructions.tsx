@@ -31,7 +31,7 @@ const steps = [
 
 export const Instructions = () => {
 	return (
-		<section id="steps" className="content-area relative" style={{overflow:"clip"}}>
+		<section id="steps" className="content-area relative">
 			<div className="panel">
 				<h2 data-reveal className="instructions-title">Create the perfect music for your child</h2>
 				<div className="instructions">

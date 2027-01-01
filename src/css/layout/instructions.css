@@ -35,8 +35,13 @@
 	position: absolute;
 	bottom: 0;
 	right: 0;
+	width: fit-content;
+	height: auto;
 	translate: 20px 20px;
 
 	height: clamp(0px,30vw,240px);
 	object-fit: contain;
+	/* object-fit: cover; */
+	/* object-fit: fill; */
+	/* object-fit: scale-down; */
 }

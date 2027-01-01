@@ -87,7 +87,7 @@ export const Credits = () => {
 										decoding="async"
 									/>
 								</picture>
-								<div>
+								<div style={{gap:"none"}}>
 									<h3>{name}</h3>
 									{extra && <h4>{extra}</h4>}
 								</div>

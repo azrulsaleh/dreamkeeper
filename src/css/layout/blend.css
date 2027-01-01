@@ -73,8 +73,9 @@
 	margin-bottom: 0.75rem;
 	line-height: 1.2;
 }
-.blend-card button {
+.blend-card a {
 	font-size: .85rem;
+	text-wrap: wrap;
 	margin-top: auto;
 	margin-bottom: 0.5rem;
 }

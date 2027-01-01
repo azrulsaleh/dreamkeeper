@@ -11,15 +11,16 @@
 .credits .details {
 	margin-top: 1rem;
 	flex: 2;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
 }
 .credits h2 {
 	font-size: 1.5rem;
-	margin-bottom: 1rem;
 }
 .credits h3 {
 	font-size: 1.125rem;
 	font-weight: 700;
-	margin-bottom: 0.5rem;
 }
 .credits h6 {
 	margin-bottom: 0.5rem;
@@ -97,7 +98,6 @@
 .credits .trio h3 {
 	font-size: clamp(0.75rem,1.5vw,1rem);
 	text-align: center;
-	line-height: 0.5;
 }
 .credits .trio h4 {
 	text-align: center;
@@ -324,5 +324,8 @@
 			var(--color-main-semi) 75%,
 			transparent
 		);
+	}
+	.credits ul>li:nth-child(3) {
+		text-align: center;
 	}
 }
