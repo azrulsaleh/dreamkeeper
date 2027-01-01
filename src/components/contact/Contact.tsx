@@ -39,7 +39,7 @@ export const Contact = () => {
 					<div data-reveal className="item">
 						<span>♫</span>
 						<span>Response time</span>
-						<span style={{color:"var(--color-main)"}}>We aim to reply within 2-3 business days</span>
+						<span style={{color:"var(--color-main-light)"}}>We aim to reply within 2-3 business days</span>
 					</div>
 				</div>
 				<form onSubmit={handleSubmit}>
@@ -51,7 +51,7 @@ export const Contact = () => {
 						Email
 						<input name="email" type="email" autoComplete="email" required placeholder="Your email"/>
 					</label>
-					<label data-reveal className="wide">``
+					<label data-reveal className="wide">
 						Subject
 						<input name="subject" required placeholder="How can we help?"/>
 					</label>

@@ -105,10 +105,10 @@ describe('player settings store', () => {
 
 		applyBlendPreset(3);
 		expect(usePlayerSettingsStore.getState()).toMatchObject({
-			volumes: [-60, -9, -60, -6],
-			noiseVolume: -23,
+			volumes: [-37, -37, -5, -6],
+			noiseVolume: -32,
 			activeFilter: 'deep',
-			activeNoise: 'brown',
+			activeNoise: 'pink',
 		});
 
 		applyBlendPreset(4);

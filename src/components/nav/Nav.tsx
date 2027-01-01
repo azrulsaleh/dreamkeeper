@@ -26,8 +26,10 @@ export const Nav = () => {
 								type='image/webp'
 							/>
 							<img
-								src='pictures/MoonUI_White/MoonUI_White.webp'
+								src='pictures/MoonUI_White/MoonUI_White.png'
 								alt=''
+								width={50}
+								height={50}
 							/>
 						</picture>
 						<span className='text-lg'>Dreamkeeper</span>

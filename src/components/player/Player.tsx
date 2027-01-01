@@ -1,7 +1,7 @@
 import Player_Header from './Player_Header';
 import Player_Body from './Player_Body';
 import Loading from './overlay/Loading';
-import { usePlayerEngine } from '../../hooks/usePlayerEngine';
+import type { PlayerEngine } from '../../hooks/usePlayerEngine';
 
 function formatTime(seconds: number) {
 	// Keep the display stable for zero, negative, or fractional transport times.
@@ -14,7 +14,7 @@ function formatTime(seconds: number) {
 	return `${minutes}:${String(remainder).padStart(2, '0')}`;
 }
 
-function Player() {
+function Player(engine: PlayerEngine) {
 	const {
 		currentSong,
 		currentSongIndex,
@@ -28,7 +28,7 @@ function Player() {
 		handleStop,
 		handleSeek,
 		retryLoading,
-	} = usePlayerEngine();
+	} = engine;
 
 	// The header is remounted per track so its waveform instance uses that track's peaks.
 	return (

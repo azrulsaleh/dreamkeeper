@@ -75,8 +75,8 @@
 		background: linear-gradient(
 			to bottom,
 			transparent,
-			var(--color-main-light) 25%,
-			var(--color-main-light) 75%,
+			var(--color-main-semi) 25%,
+			var(--color-main-semi) 75%,
 			transparent
 		);
 	}
@@ -93,8 +93,8 @@
     background: linear-gradient(
         to bottom,
         transparent,
-        var(--color-main-light) 25%,
-        var(--color-main-light) 75%,
+        var(--color-main-semi) 25%,
+        var(--color-main-semi) 75%,
         transparent
     );
 }

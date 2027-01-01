@@ -29,12 +29,12 @@ function Player_Body() {
 			<div className="
 				[grid-area:box-split-v]
 				w-px h-full
-				bg-[linear-gradient(to_bottom,transparent,var(--color-main-light)_40%,var(--color-main-light)_60%,transparent)]
+				bg-[linear-gradient(to_bottom,transparent,var(--color-main-semi)_40%,var(--color-main-semi)_60%,transparent)]
 			"/>
 			<div className="
 				[grid-area:box-split-h]
 				w-full h-px
-				bg-[linear-gradient(to_right,transparent,var(--color-main-light)_40%,var(--color-main-light)_60%,transparent)]
+				bg-[linear-gradient(to_right,transparent,var(--color-main-semi)_40%,var(--color-main-semi)_60%,transparent)]
 			"/>
 			<div className='[grid-area:box-noiseSpace]'/>
 			<div className='

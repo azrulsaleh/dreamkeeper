@@ -5,12 +5,12 @@
 }
 .panel.benefits {
 	padding: 1rem 1.5rem;
+	width: 100%;
 }
 
 .benefits div {
 	display: flex;
 	align-items: center;
-	justify-content: center;
 }
 
 .benefits picture {
@@ -37,8 +37,8 @@
     background: linear-gradient(
         to bottom,
         transparent,
-        var(--color-main-light) 25%,
-        var(--color-main-light) 75%,
+        var(--color-main-semi) 25%,
+        var(--color-main-semi) 75%,
         transparent
     );
 }
@@ -58,17 +58,27 @@
 @media(max-width:800px) {
 	.benefits {
 		flex-direction: column;
-		/* width: 100%; */
 		width: fit-content;
 		margin: auto;
 	}
 
 	.benefits>div+div {
 		border-left: none;
-		border-top: 1px solid var(--color-main);
+		border-top: 1px solid transparent;
+		border-image: linear-gradient(
+			to right,
+			transparent,
+			var(--color-main-semi) 25%,
+			var(--color-main-semi) 75%,
+			transparent
+		) 1;
 		margin-left: 0;
 		padding-left: 0;
 		margin-top: 1rem;
 		padding-top: 1rem;
+	}
+
+	.benefits>div+div::before {
+		display: none;
 	}
 }

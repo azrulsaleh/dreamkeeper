@@ -1,4 +1,5 @@
 import { usePlayerSettingsStore } from '../../store/playerSettingsStore';
+import type { PlayerEngine } from '../../hooks/usePlayerEngine';
 
 const blends = [
 	{
@@ -38,8 +39,11 @@ const blends = [
 	},
 ]
 
-export const Blend = () => {
-	const applyBlendPreset = usePlayerSettingsStore(state => state.animateBlendPreset);
+export const Blend = ({ handlePlay }: Pick<PlayerEngine, 'handlePlay'>) => {
+	const applyBlendPreset = (index: number) => {
+		usePlayerSettingsStore.getState().animateBlendPreset(index);
+		void handlePlay();
+	};
 
 	return (
 		<>
@@ -61,13 +65,13 @@ export const Blend = () => {
 						<div className="info">
 							<h3>{title}</h3>
 							<p>{desc}</p>
-							<button
-								type="button"
+							<a
+								href="#player"
 								onClick={() => applyBlendPreset(index)}
 								className="button small"
 							>
 								{`Try this blend ➤`}
-							</button>
+							</a>
 						</div>
 					</article>
 				)}

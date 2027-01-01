@@ -344,6 +344,8 @@ export function usePlayerEngine() {
 	}, [activeNoise, noiseVolume, transportState]);
 
 	useEffect(() => {
+		if (transportState !== 'started')
+			return;
 		let animationFrame = 0;
 		let lastSync = 0;
 		const correctStemDrift = !window.matchMedia?.('(pointer: coarse)').matches;
@@ -451,3 +453,5 @@ export function usePlayerEngine() {
 		retryLoading,
 	};
 }
+
+export type PlayerEngine = ReturnType<typeof usePlayerEngine>;

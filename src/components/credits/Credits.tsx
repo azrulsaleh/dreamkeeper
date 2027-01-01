@@ -40,7 +40,7 @@ const acknowledgement: Acknowledgement[] = [
 		"Sound & Production",
 		[
 			["Jack Prest", "Mixing & Mastering"],
-			["Samantha Van Sluis", "Copying"]
+			["Samantha van der Sluis", "Copying"]
 		],
 		"Technology",
 		[
@@ -89,7 +89,7 @@ export const Credits = () => {
 								</picture>
 								<div>
 									<h3>{name}</h3>
-									<h4>{extra}</h4>
+									{extra && <h4>{extra}</h4>}
 								</div>
 								<hr />
 								<h4>{instrument}</h4>
@@ -100,33 +100,31 @@ export const Credits = () => {
 				<div className="panel">
 					<ul>
 						{acknowledgement.map(([title, people, title2, people2]) =>
-							<>
-								<li data-reveal key={title}>
-									{title && <h4 style={{color:"var(--color-main"}}>{title}</h4>}
-									<div className="ack">
-										{people.map(([name, role]) => 
-											<div key={name} className="person">
-												<span>{name}</span>
-												<span style={{color:"var(--color-main)",textAlign:"end"}}>{role}</span>
-											</div>
-										)}
-									</div>
-									{
-										title2 && people2 &&
-										<>
-											<h4 style={{color:"var(--color-main", marginTop:"2rem"}}>{title2}</h4>
-											<div className="ack">
-												{people2.map(([name, role]) => 
-													<div key={name} className="person">
-														<span>{name}</span>
-														<span style={{color:"var(--color-main)",textAlign:"end"}}>{role}</span>
-													</div>
-												)}
-											</div>
-										</>
-									}
-								</li>
-							</>
+							<li data-reveal key={title}>
+								{title && <h4 style={{color:"var(--color-main-light"}}>{title}</h4>}
+								<div className="ack">
+									{people.map(([name, role]) => 
+										<div key={name} className="person">
+											<span>{name}</span>
+											<span style={{color:"var(--color-main-light)",textAlign:"end"}}>{role}</span>
+										</div>
+									)}
+								</div>
+								{
+									title2 && people2 &&
+									<>
+										<h4 style={{color:"var(--color-main-light", marginTop:"2rem"}}>{title2}</h4>
+										<div className="ack">
+											{people2.map(([name, role]) => 
+												<div key={name} className="person">
+													<span>{name}</span>
+													<span style={{color:"var(--color-main-light)",textAlign:"end"}}>{role}</span>
+												</div>
+											)}
+										</div>
+									</>
+								}
+							</li>
 						)}
 					</ul>
 					<div className="government">

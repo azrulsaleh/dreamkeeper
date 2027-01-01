@@ -46,14 +46,14 @@ export const Stream = () => {
 					<img
 						src="pictures/AlbumArtwork/AlbumArt.png"
 						alt="Dreamkeeper album cover"
-						width={480}
-						height={480}
+						width={360}
+						height={348}
 						loading="lazy"
 						decoding="async"
 						className="album-cover"
 					/>
 				</picture>
-				<h2 data-reveal-child>Stream <span style={{color:"var(--color-main)"}}>Dreamkeeper: The Album</span></h2>
+				<h2 data-reveal-child>Stream <span style={{color:"var(--color-main-light)"}}>Dreamkeeper: The Album</span></h2>
 				<div className="stream-grid">
 					{streaming.map(({ image, name, href, width, height }) =>
 						<a data-reveal-child key={image} href={href} target="_blank" rel="noopener noreferrer">

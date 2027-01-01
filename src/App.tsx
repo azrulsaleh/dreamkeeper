@@ -7,10 +7,12 @@ import { Instructions } from './components/instructions/Instructions'
 import { Stream } from './components/stream/Stream'
 import { Contact } from './components/contact/Contact'
 import { Credits } from './components/credits/Credits'
+import { usePlayerEngine } from './hooks/usePlayerEngine'
+import type { PlayerEngine } from './hooks/usePlayerEngine'
 
 const Player = lazy(() => import('./components/player/Player'));
 
-function DeferredPlayer() {
+function DeferredPlayer({ engine }: { engine: PlayerEngine }) {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const [shouldMount, setShouldMount] = useState(false);
 
@@ -32,10 +34,10 @@ function DeferredPlayer() {
 	}, []);
 
 	return (
-		<div ref={containerRef}>
+		<div id="player" ref={containerRef}>
 			{shouldMount && (
 				<Suspense fallback={<div className="player" aria-hidden="true" />}>
-					<Player />
+					<Player {...engine} />
 				</Suspense>
 			)}
 		</div>
@@ -43,19 +45,10 @@ function DeferredPlayer() {
 }
 
 function App() {
+	const playerEngine = usePlayerEngine();
 	useEffect(() => {
 		if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 			return;
-
-		// let lastScrollY = window.scrollY;
-		// let scrollDirection: 'up' | 'down' | null = null;
-		// const trackScrollDirection = () => {
-			// const currentScrollY = window.scrollY;
-			// if (currentScrollY !== lastScrollY)
-				// scrollDirection = currentScrollY < lastScrollY ? 'up' : 'down';
-			// lastScrollY = currentScrollY;
-		// };
-		// window.addEventListener('scroll', trackScrollDirection, { passive: true });
 
 		const observer = new IntersectionObserver(entries => {
 			entries.forEach(entry => {
@@ -63,9 +56,6 @@ function App() {
 				if (entry.isIntersecting) {
 					target.classList.add('is-visible');
 					target.querySelectorAll<HTMLElement>('[data-reveal-child]').forEach(child => child.classList.add('is-visible'));
-				// } else if (scrollDirection === 'up' && entry.boundingClientRect.top >= window.innerHeight) {
-				// 	target.classList.remove('is-visible');
-				// 	target.querySelectorAll<HTMLElement>('[data-reveal-child]').forEach(child => child.classList.remove('is-visible'));
 				}
 			});
 		}, { threshold: 0.12 });
@@ -92,7 +82,6 @@ function App() {
 
 		return () => {
 			observer.disconnect();
-			// window.removeEventListener('scroll', trackScrollDirection);
 		};
 	}, []);
 
@@ -102,10 +91,10 @@ function App() {
 			<main id="home">
 				<Landing />
 				<Benefits />
-				<section id="player" className="content-area">
+				<section id="blend" className="content-area">
 					<div className='panel'>
-						<Blend />
-						<DeferredPlayer />
+						<Blend handlePlay={playerEngine.handlePlay} />
+						<DeferredPlayer engine={playerEngine} />
 					</div>
 				</section>
 				<Instructions />

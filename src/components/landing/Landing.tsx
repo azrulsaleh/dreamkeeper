@@ -15,10 +15,6 @@ export const Landing = () => {
 			<p className="sublead">A collection of lullabies to shape for your child. Soften the sound, mix in ambient noise and find the blend that comforts them</p>
 			<div className="actions">
 				<a href="#player" className="button">Try the player</a>
-				{/* <a href="#player" className="button outline" style={{outlineWidth:"2px"}}>
-					<span className="symbol">⏵</span>
-					Listen to a sample
-				</a> */}
 				<div className='research'>
 					<picture>
 						<source
@@ -28,6 +24,8 @@ export const Landing = () => {
 						<img
 							src="pictures/AustraliaIcon/AustraliaIcon.png"
 							alt=""
+							width="55.555"
+							height="50"
 						/>
 					</picture>
 					<p>An Australian project, shaped<br/>with care and a little sleep science.</p>
@@ -43,6 +41,9 @@ export const Landing = () => {
 						src="pictures/AlbumArtwork/AlbumBacking.png"
 						alt="Dreamkeeper album artwork"
 						fetchPriority="high"
+						loading="eager"
+						width="480"
+						height="480"
 					/>
 				</picture>
 				<div className="sparkles-scroll">
@@ -54,6 +55,8 @@ export const Landing = () => {
 						<img
 							src="pictures/AlbumArtwork/AlbumSparkles.png"
 							alt=""
+							width="480"
+							height="480"
 						/>
 					</picture>
 					<picture>
@@ -64,6 +67,8 @@ export const Landing = () => {
 						<img
 							src="pictures/AlbumArtwork/AlbumSparkles.png"
 							alt=""
+							width="480"
+							height="480"
 						/>
 					</picture>
 				</div>
@@ -75,6 +80,8 @@ export const Landing = () => {
 					<img
 						src="pictures/AlbumArtwork/AlbumText.png"
 						alt=""
+						width="480"
+						height="480"
 					/>
 				</picture>
 			</div>
